@@ -41,14 +41,19 @@
    Affected parts: Section 1 (evidence). Only total numbers are used; the data files are not stored in this repository.
 
 8. **Estimates**
-   Prompt: "примерно 5-10 раз возвращали... очень много молочки... всегда обменяют" (about 5 to 10 returns; a lot of dairy; suppliers always exchange).
-   Purpose: add my own estimates as evidence.
-   Affected parts: Sections 1 and 5, marked as staff estimates.
+   Prompt: "я сейчас переспросила и возвраты от покупателей приходят 3-4 раза в неделю" (I asked again: customers return expired goods 3 to 4 times a week).
+   Purpose: add the owners' estimate as evidence (an earlier, rougher guess of 5 to 10 per month was replaced).
+   Affected parts: Sections 1 and 5, marked as owner estimates.
 
 9. **Repository and formatting**
    Prompts: "создай репозиторий сам" (create the repository yourself); "убери лишние знаки, длинные дефисы, ненужные таблицы" (remove extra symbols, long dashes, unneeded tables).
    Purpose: set up this repository and simplify the report.
    Affected parts: README, this log, report formatting.
+
+10. **Strengthening the project**
+    Prompt: "а вообще тебе не кажется что тема слабая... давай усилим проект" (don't you think the topic is weak? let's make the project stronger).
+    Purpose: get ideas to make the MVP stronger.
+    Affected parts: Sections 2, 4 and 5. I added a sell-through risk flag (simple rule based on UMAG sales), barcode scanning by phone camera, a morning Telegram message and criterion SC8.
 
 ## Verification
 
