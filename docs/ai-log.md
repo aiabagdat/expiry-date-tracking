@@ -55,6 +55,16 @@
     Purpose: get ideas to make the MVP stronger.
     Affected parts: Sections 2, 4 and 5. I added a sell-through risk flag (simple rule based on UMAG sales), barcode scanning by phone camera, a morning Telegram message and criterion SC8.
 
+11. **Reorder idea**
+    Prompt: "в Телеграме мне приходит уведомление, что вот какой-то товар уже заканчивается... чтобы мы каждый раз заказывали то, что у нас заканчивается" (I want a Telegram alert when a product is running low, so we order only what is running out).
+    Purpose: check whether my idea fits the project.
+    Affected parts: Section 5 (stretch goal) and issue #14.
+
+12. **Charter and task board**
+    Prompt: "Project Charter у меня нету" and "а ты можешь сам написать таблицу задач... сперва отправь мне черновик" (I have no charter; can you draft the task list for me to approve first?).
+    Purpose: add a short project charter to the report and plan the tasks with hours.
+    Affected parts: the Project charter part of Section 6 and issues #1 to #25. I reviewed the draft, asked for concrete tasks and removed agreeing the sources before the deadline.
+
 ## Verification
 
 All facts about the stores come from me and my parents. I opened and checked every reference. I read and edited all AI-assisted text and can explain every part of it.
