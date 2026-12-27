@@ -299,7 +299,7 @@ SC1 and SC8 could be met by warning about every batch. The share of flagged batc
 | Ready food | 10 | 3, all salads | 30% |
 | Total | About 223 | 10 | About 4.5% |
 
-The ready food consisted of 3 hot dogs, 1 croissant, 4 salads and 2 lunches. This is the first of the four baseline audits. The lower share than on 20 December does not show an improvement, because the conditions differed. The first audit was made at the end of a shift with fewer goods on the shelf, and the second at the start of a shift with a full shelf and a more careful check. The share for ready food is based on only 10 items.
+The ready food consisted of 3 hot dogs, 1 croissant, 4 salads and 2 lunches. This is the first of the four baseline audits. The lower share than on 20 December does not show an improvement, because the conditions differed. The audit of 20 December was made at the end of a shift with fewer goods on the shelf, and this one at the start of a shift with a full shelf and a more careful check. The share for ready food is based on only 10 items.
 
 The following audits therefore use the same conditions as on 27 December: the start of a shift, every package on both parts of the shelf, and a note whether expired items were removed, so that an item is not counted twice.
 
