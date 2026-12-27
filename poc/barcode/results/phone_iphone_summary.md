@@ -12,7 +12,7 @@ Aisulu Azimkhan scanned products with the page `phone/index.html` in Safari 26.6
 | Median time of all 21 scans, unread scans counted with their full time | 5.1 s |
 | Longest correct scan | 10.0 s |
 
-The protocol planned 20 products. In the first 20 scans 17 codes were read. Scan 16 has the prefix 978, which is used for books. Without this scan the result is also 17 of 20.
+The protocol planned 20 products. In the first 20 scans 17 codes were read. Scan 16 is a Caesar salad, although its prefix 978 is reserved for books. The supplier probably makes this code, which has not been confirmed. Such a code may be shared by several products (risk R-13).
 
 The full product codes are not published. The file `phone_iphone_results.csv` contains only the first three digits. The page showed a median of 4.3 s, because it took the upper of the two middle values. This was corrected after the test.
 
