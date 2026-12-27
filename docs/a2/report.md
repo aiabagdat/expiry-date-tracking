@@ -6,7 +6,7 @@ author: "Aisulu Azimkhan"
 
 # Abstract
 
-This report turns the project defined in Assignment 1 into an implementable design. It corrects eight weak points of the first report and specifies 29 requirements, 22 acceptance tests and a backlog of 150 hours with a reserve of 12%. Thirteen risks are assessed by probability, delay and cost. The design is a modular monolith described by four views and three architecture decisions. A proof of concept measured two barcode libraries on 20 new codes under eight conditions. Neither library met the criterion in every condition, and both returned one wrong code. In a first test on an iPhone, the chosen library read 18 of 20 real products and returned no wrong code, with a median of 4.2 seconds. The design therefore checks each code against the catalogue, shows the product name and keeps manual entry. It also lets the seller choose a product when several dishes share one barcode, as was found in the store. A first end-to-end workflow, from receiving a batch to recording its outcome, runs on test data and is covered by 45 automated tests. The plan leads to a working core scenario at the Midterm and a four-week pilot from 18 January 2027.
+This report turns the project defined in Assignment 1 into an implementable design. It corrects eight weak points of the first report and specifies 29 requirements, 22 acceptance tests and a backlog of 150 hours with a reserve of 12%. Thirteen risks are assessed by probability, delay and cost. The design is a modular monolith described by four views and three architecture decisions. A proof of concept measured two barcode libraries on 20 new codes under eight conditions. Neither library met the criterion in every condition, and both returned one wrong code. In a first test on an iPhone, the chosen library read 18 of 20 real products and returned no wrong code, with a median of 4.2 seconds. The design therefore checks each code against the catalogue, shows the product name and keeps manual entry. It also lets the seller choose a product when several dishes share one barcode. A first end-to-end workflow, from receiving a batch to recording its outcome, runs on test data and is covered by 45 automated tests. The plan leads to a working core scenario at the Midterm and a four-week pilot from 18 January 2027.
 
 # 1. Corrections to Assignment 1
 
@@ -510,7 +510,7 @@ The list was prepared from published copies of the laws. The supervisor has not 
 
 The trigger of R-03 is fewer than 18 of 20, so it was not reached, but the result is exactly at the limit. A product that cannot be scanned will cause the same problem at every delivery. Manual entry and search therefore remain a required part of batch registration.
 
-**One barcode for several products.** One of the products that were read, a Caesar salad, has a code with the prefix 978, which is reserved for books. The author then checked the store and found that all salads carry one barcode and all ready lunches also share one, although the dishes differ. The first design allowed only one product for each barcode, so it was corrected on the same day. The catalogue is now unique by barcode and name together, and the seller chooses the dish from a list after the scan. It is not yet known whether UMAG records the sales of each dish separately. If it does not, the risk flag shows unknown for these products, but the warning about the expiry date still works (R-13).
+**One barcode for several products.** One of the products that were read, a Caesar salad, has a code with the prefix 978, which is reserved for books. The author, who knows the store, reports that all salads carry one barcode and all ready lunches also share one, although the dishes differ. The first design allowed only one product for each barcode, so it was corrected on the same day. The catalogue is now unique by barcode and name together, and the seller chooses the dish from a list after the scan. It is not yet known whether UMAG records the sales of each dish separately. If it does not, the risk flag shows unknown for these products, but the warning about the expiry date still works (R-13).
 
 **Meaning for the project.** A median of 4.2 seconds leaves about 10 seconds of the 15 second target (SC7) for the date and quantity. The scanner is accepted for the pilot, but it is slower and less reliable than on the synthetic frames in good light. The page should suggest manual entry after 10 seconds, because no code in this test was read later. This change and a new test of the unread products are part of task #5 in Week 5.
 
@@ -625,7 +625,7 @@ The expected value is (optimistic + 4 × most likely + pessimistic) / 6. The six
 
 ## 14.2 Individual contribution statement
 
-This is an individual project by Aisulu Azimkhan. The author chose the problem, supplied the knowledge of the stores and their data, carried out the shelf audit of 20 December and the iPhone test of 27 December, found that several dishes share one barcode, set the sale rule for the last day, confirmed the available time and is responsible for all decisions. The text, diagrams and code were drafted with an AI assistant, as described below.
+This is an individual project by Aisulu Azimkhan. The author chose the problem, supplied the knowledge of the stores and their data, carried out the shelf audit of 20 December and the iPhone test of 27 December, reported that several dishes share one barcode, set the sale rule for the last day, confirmed the available time and is responsible for all decisions. The text, diagrams and code were drafted with an AI assistant, as described below.
 
 ## 14.3 AI use statement
 
@@ -636,7 +636,7 @@ Tool: Claude (Anthropic). Purpose and affected parts:
 - Writing the proof of concept, the first version of the application and its automated tests, and running the measurements reported in Sections 10 and 11, except the iPhone test, which the author carried out.
 - Drawing Figures 1 to 4 and 6.
 
-The measurements are results of programs that are stored in the repository and can be repeated. Facts about the stores come from the author and the owners. Estimates and risk values are proposals of the assistant, for which the author takes responsibility. Key prompts are recorded in docs/ai-log.md.
+Except for the iPhone test, the measurements are results of programs that are stored in the repository and can be repeated. Facts about the stores come from the author and the owners. Estimates and risk values are proposals of the assistant, for which the author takes responsibility. Key prompts are recorded in docs/ai-log.md.
 
 # References
 
