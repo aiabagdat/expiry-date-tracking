@@ -715,7 +715,7 @@ Table 29. Effects of the contingency plan
 
 - Repository: <https://github.com/aiabagdat/expiry-date-tracking>
 - Task board: <https://github.com/users/aiabagdat/projects/2>
-- Submission version: commit ca3c747
+- Submission version: commit b4b7b92
 - Instructions for the application, tests and proof of concept: README.md
 
 ## 14.2 Individual Contribution Statement
