@@ -6,7 +6,7 @@ author: "Aisulu Azimkhan"
 
 # Abstract
 
-This report turns the project defined in Assignment 1 into an implementable design. It corrects eight weak points of the first report and specifies 29 requirements, 22 acceptance tests and a backlog of 150 hours with a reserve of 12%. Twelve risks are assessed by probability, delay and cost. The design is a modular monolith described by four views and three architecture decisions. A proof of concept measured two barcode libraries on 20 new codes under eight conditions. Neither library met the criterion in every condition, and both returned one wrong code. The design therefore checks each code against the catalogue, shows the product name and keeps manual entry. A first end-to-end workflow, from receiving a batch to recording its outcome, runs on test data and is covered by 43 automated tests. The plan leads to a working core scenario at the Midterm and a four-week pilot from 18 January 2027.
+This report turns the project defined in Assignment 1 into an implementable design. It corrects eight weak points of the first report and specifies 29 requirements, 22 acceptance tests and a backlog of 150 hours with a reserve of 12%. Twelve risks are assessed by probability, delay and cost. The design is a modular monolith described by four views and three architecture decisions. A proof of concept measured two barcode libraries on 20 new codes under eight conditions. Neither library met the criterion in every condition, and both returned one wrong code. In a first test on an iPhone, the chosen library read 18 of 21 real codes, none of them wrong, with a median of 4.2 seconds. The design therefore checks each code against the catalogue, shows the product name and keeps manual entry. A first end-to-end workflow, from receiving a batch to recording its outcome, runs on test data and is covered by 43 automated tests. The plan leads to a working core scenario at the Midterm and a four-week pilot from 18 January 2027.
 
 # 1. Corrections to Assignment 1
 
@@ -241,7 +241,7 @@ Probability levels are 1 (10%), 2 (30%), 3 (50%), 4 (70%) and 5 (90%). Impact le
 | R-11 | Technical | The scanner reads a wrong code that has a valid check digit. | A batch is saved for the wrong product. | 1 (10%) | 6 | 3 | 3 Low | 0.6 |
 | R-12 | Legal | Personal data of staff is stored on a server outside Kazakhstan. | The hosting must be changed before the pilot. | 2 (30%) | 8 | 3 | 6 Medium | 2.4 |
 
-**Changes after the proof of concept.** R-01 was reduced from 70% to 50%, because the core workflow already works on test data. R-03 stays at 50%, because the scanner has not yet been tested on enough real phones. R-11 was added because wrong codes were observed in the measurements, and R-12 was added during the design of staff accounts.
+**Changes after the proof of concept.** R-01 was reduced from 70% to 50%, because the core workflow already works on test data. The trigger of R-03 was reached in the iPhone test, where 17 of the first 20 codes were read, so manual entry and search are in use as the contingency. Its probability stays at 50%, because no wrong code was returned and the median time still fits SC7, but Android has not been tested. R-11 was added because wrong codes were observed in the measurements, and R-12 was added during the design of staff accounts.
 
 The expected delays add up to 41.3 hours before mitigation, which is more than the 18 hour reserve. The reserve alone is therefore not sufficient, and P2 items are scheduled after the pilot start so that they can be postponed.
 
@@ -372,7 +372,7 @@ Subtracting expected sales every day would not add information. The same expecte
 
 ## ADR-002: Barcode scanning in the browser
 
-**Status:** accepted for the pilot, to be confirmed by the test on real phones
+**Status:** accepted for the pilot, tested on an iPhone, test on Android open
 
 **Requirements:** FR-05, NFR-02, NFR-04
 
@@ -404,7 +404,8 @@ Option C, with four safeguards that follow from the measurements in `poc/barcode
 
 - The proof of concept showed that two equal readings do not exclude a wrong code. Safeguard 3 is therefore required.
 - Strong blur together with low light is not solved. The seller uses safeguard 4 in this case.
-- Decoding one unread frame takes longer than with option B. If the phone test shows slow scanning, option B can replace the decoder, because only the function `readBarcode` depends on the library.
+- Decoding one unread frame takes longer than with option B. On an iPhone 18 of 21 real codes were read, none was wrong, and the median time of the correct scans was 4.2 s. Three codes were not read in 15 seconds, so safeguard 4 is needed in daily work.
+- Option B was not tested on a phone. If the scanner stays too slow after the corrections of Week 5, option B can replace the decoder, because only the function `readBarcode` depends on the library.
 - The library runs in the browser, and no camera picture is sent to the server.
 
 ## ADR-003: Staff accounts and the place of data storage
@@ -502,7 +503,13 @@ The list was prepared from published copies of the laws. The supervisor has not 
 
 **Limitations.** Synthetic frames do not show the behaviour of a real camera with automatic focus, and the times were measured on a computer. The second stage therefore uses 20 real products on an Android phone and an iPhone.
 
-**State of the second stage.** The test on real phones has not been done yet. It must be finished before the Week 5 sprint, and its result can still change ADR-002.
+**Second stage on an iPhone.** On 27 December the author made 21 scans in Safari on an iPhone and compared the codes with the packages. The scanner read 18 codes correctly and returned no wrong code. Three codes were not read within the limit of 15 seconds. The median time was 4.2 seconds for the correct scans and 5.1 seconds for all 21 scans, with unread scans counted at their full time. The longest correct scan took 10.0 seconds.
+
+The planned sample was 20 products, and 17 of the first 20 codes were read. One of the 21 scans had the prefix 978, which is used for books, and without it the result is also 17 of 20. The trigger of R-03 is fewer than 18 of 20, so it was reached. Manual entry and search therefore remain a required part of batch registration.
+
+**Meaning for the project.** A median of 4.2 seconds leaves about 10 seconds of the 15 second target (SC7) for the date and quantity. The scanner is accepted for the pilot, but it is slower and less reliable than on the synthetic frames in good light. The page should suggest manual entry after 10 seconds, because no code in this test was read later. This change and a new test of the unread products are part of task #5 in Week 5.
+
+**Limits of the phone test.** One person used one phone, and the light and the reason for the three failures were not recorded. The times cover only scanning and not the whole registration. The test on an Android phone has not been done and must be finished in Week 5.
 
 **Reproduction.** The folder `poc/barcode` contains the protocol, the source code, the raw results and five automated tests of the calculation. The commands are given in its README file.
 
@@ -527,10 +534,10 @@ The first end-to-end workflow works on invented test data: login, receiving a ba
 | State | Tests |
 | --- | --- |
 | Automated and passed | AT-01, AT-04, AT-06, AT-07, AT-08, AT-09, AT-11, AT-14 |
-| Partly passed | AT-03 (warning period), AT-05 (simulated camera), AT-15 (development computer), AT-21 (part of the system) |
+| Partly passed | AT-03 (warning period), AT-05 (simulated camera, and scanning alone on an iPhone), AT-15 (development computer), AT-21 (part of the system) |
 | Not started | AT-02, AT-10, AT-12, AT-13, AT-16, AT-17, AT-18, AT-19, AT-20, AT-22 |
 
-**Remaining work for the Midterm.** The core scenario needs the real product catalogue (#4), marking of perishable products (#20), a check of the scanner on phones (#5), a limit for failed logins (#9) and a trial of the list with sellers (#6).
+**Remaining work for the Midterm.** The core scenario needs the real product catalogue (#4), marking of perishable products (#20), corrections of the scanner and a test on Android (#5), a limit for failed logins (#9) and a trial of the list with sellers (#6).
 
 **Deferred.** Sales import, the exchange list by supplier, Telegram, backups and deployment follow in Week 6. The owner report follows in Week 7. The reorder suggestion (FR-15) is a stretch goal. The MVP of Assignment 1 does not change.
 
@@ -581,7 +588,7 @@ The expected value is (optimistic + 4 × most likely + pessimistic) / 6. The six
 | --- | --- | --- | --- | --- |
 | 1 | #4 Import the UMAG product file | 8 | UMAG export | AT-02. All 13,210 rows are saved or listed with a reason. |
 | 2 | #20 Mark perishable suppliers and set the periods of Table 1 | 3 | #4 | AT-03 |
-| 3 | #5 Correct the scanner after the phone test | 2 | Phone test | AT-05 on both phones |
+| 3 | #5 Suggest manual entry after 10 seconds, repeat the unread products and test on Android | 2 | Android phone | AT-05 on both phones |
 | 4 | #6 Try the list and the count with two sellers and correct problems | 8 | #20 | AT-07 and AT-09 with real products |
 | 5 | #9 Limit failed logins | 2 | None | AT-20 |
 | 6 | #10 and #21 Tests for the import and login limit | 5 | Tasks 1 and 5 | All tests pass on GitHub |
@@ -607,13 +614,13 @@ The expected value is (optimistic + 4 × most likely + pessimistic) / 6. The six
 
 - Repository: <https://github.com/aiabagdat/expiry-date-tracking>
 - Task board: <https://github.com/users/aiabagdat/projects/2>
-- Submission version: commit fa08890
+- Submission version: commit df70468
 - Instructions to run the application, tests and proof of concept: README.md
 - Key prompts: docs/ai-log.md
 
 ## 14.2 Individual contribution statement
 
-This is an individual project by Aisulu Azimkhan. The author chose the problem, supplied the knowledge of the stores and their data, carried out the shelf audit of 20 December, set the sale rule for the last day, confirmed the available time and is responsible for all decisions. The text, diagrams and code were drafted with an AI assistant, as described below.
+This is an individual project by Aisulu Azimkhan. The author chose the problem, supplied the knowledge of the stores and their data, carried out the shelf audit of 20 December and the iPhone test of 27 December, set the sale rule for the last day, confirmed the available time and is responsible for all decisions. The text, diagrams and code were drafted with an AI assistant, as described below.
 
 ## 14.3 AI use statement
 
@@ -621,7 +628,7 @@ Tool: Claude (Anthropic). Purpose and affected parts:
 
 - Drafting the text and tables of all sections in English, including the estimates and risk values.
 - Finding sources on storage periods, laws, hosting limits and browser support.
-- Writing the proof of concept, the first version of the application and its automated tests, and running the measurements reported in Sections 10 and 11.
+- Writing the proof of concept, the first version of the application and its automated tests, and running the measurements reported in Sections 10 and 11, except the iPhone test, which the author carried out.
 - Drawing Figures 1 to 4 and 6.
 
 The measurements are results of programs that are stored in the repository and can be repeated. Facts about the stores come from the author and the owners. Estimates and risk values are proposals of the assistant, for which the author takes responsibility. Key prompts are recorded in docs/ai-log.md.
