@@ -295,7 +295,7 @@ Table 13. Risk responses
 | R-09 | A. Azimkhan | Avoid | Exclude Excel files and keys from the repository and review files before each commit. | A store file or key appears in a commit. | Revoke the key, remove the file from the history and inform the owners. |
 | R-10 | A. Azimkhan | Reduce | Back up daily and test a restore before the pilot. | A daily backup is missing. | Restore the last backup and re-enter one day from UMAG receipts. |
 | R-11 | A. Azimkhan | Reduce | Accept only codes from the catalogue and show the product name before saving. | A seller reports a wrong product. | Turn scanning off and use search until the cause is found. |
-| R-12 | A. Azimkhan | Avoid | Store codes instead of names (ADR-003) and ask the supervisor to confirm. | The supervisor does not accept codes. | Move the database to a provider in Kazakhstan. |
+| R-12 | A. Azimkhan | Avoid | Store codes instead of names (ADR-003). | Names or contacts of staff have to be stored in the system. | Move the database to a provider in Kazakhstan. |
 | R-13 | A. Azimkhan | Reduce | Let the seller choose the dish from a list and check these products in the first UMAG export. | UMAG has one product for several dishes. | Register the batch for the shared product and show its risk as unknown. |
 
 ## 5.3 Financial Exposure
@@ -471,7 +471,7 @@ Option C, with four safeguards derived from the measurements.
 
 ## ADR-003: Staff accounts and the place of data storage
 
-**Status:** accepted for the pilot, to be confirmed with the supervisor
+**Status:** accepted for the pilot, 27 December 2026
 
 **Requirements:** SEC-02, SEC-05, FR-01, FR-14, NFR-06
 
@@ -498,7 +498,7 @@ Option C. Each seller has a personal account with a code such as seller1. The li
 
 - The free hosting plan can be used for the pilot without storing names abroad.
 - The owner must update the list when staff change.
-- A code can still be linked to a person by anyone who holds the list. The supervisor is asked to confirm that this solution is sufficient for the pilot.
+- A code can still be linked to a person by anyone who holds the list. The list must therefore be kept confidential by the owner.
 - If names are required later, the database can be moved to a provider in Kazakhstan. This requires a change of deployment settings but not of the code.
 
 # 9. Applicable Standards and National Requirements
@@ -527,11 +527,11 @@ Table 21. Stakeholders, concerns and views
 | Sellers | Fast entry on a phone | Figure 2 |
 | Owners | Access to all stores, confidentiality, cost | Figures 1 and 2 |
 | Developer | Simple changes and tests | Figures 3 and 4 |
-| Supervisor | Agreement of design and requirements | Figures 1 to 4, Table 11 |
+| Instructor | Agreement of design and requirements | Figures 1 to 4, Table 11 |
 
 ## 9.2 National Requirements
 
-The legal requirements in Table 22 were identified from published copies of the laws (Republic of Kazakhstan, n.d., 2007, 2013). Their completeness has not yet been confirmed by the supervisor. The confirmation is planned for the design review.
+The author identified the legal requirements in Table 22 from published copies of the laws (Republic of Kazakhstan, n.d., 2007, 2013). The table covers the rules that affect the design and is not a complete legal review.
 
 Table 22. National requirements of Kazakhstan
 

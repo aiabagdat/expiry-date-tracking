@@ -1,6 +1,6 @@
 # ADR-003: Staff accounts and the place of data storage
 
-**Status:** accepted for the pilot, to be confirmed with the supervisor
+**Status:** accepted for the pilot, 27 December 2026
 
 **Requirements:** SEC-02, SEC-05, FR-01, FR-14, NFR-06
 
@@ -25,5 +25,5 @@ Option C. Each seller has a personal account with a code such as seller1. The li
 
 - The free hosting plan can be used for the pilot without storing names abroad.
 - The owner must update the list when staff change.
-- A code can still be linked to a person by anyone who holds the list. The supervisor is asked to confirm that this solution is sufficient for the pilot.
+- A code can still be linked to a person by anyone who holds the list. The list must therefore be kept confidential by the owner.
 - If names are required later, the database can be moved to a provider in Kazakhstan. This requires a change of deployment settings but not of the code.
