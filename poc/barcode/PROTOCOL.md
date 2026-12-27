@@ -37,3 +37,18 @@ The combined condition is reported without a threshold.
 **Method:** Both libraries decode the same frames, one attempt per frame, in the same headless Chromium browser. Time is measured around the decode call after one warm-up frame.
 
 **Known limits:** Synthetic frames do not replace a test on real phones. The second stage uses 20 real products on one Android phone and one iPhone, with the page in `phone/`.
+
+## Round 2
+
+This section was written after round 1 and before the round 2 measurement.
+
+**Findings of round 1** (`results/round1_summary.md`): neither library met the criterion. Blurred frames were not read at all, and dark frames were read rarely. zxing-wasm also returned two wrong codes in dark frames, although both had a valid check digit.
+
+**Changes to the scanner** (`batches/static/batches/scanner.js`)
+
+1. A frame that is not read is tried again as a half-size copy, which averages the noise, and as a sharpened copy.
+2. A code is accepted only after it was read in two different frames.
+
+**Data:** The changes were developed on the codes of round 1 (seed 2026, `results/dev_summary.md`). The final measurement uses 20 new codes (seed 2027), which were not used during development. Each code has three frames per condition with a small movement of the hand.
+
+**Criterion:** Unchanged. The time is the average for one frame, including all copies.

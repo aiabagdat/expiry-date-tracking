@@ -1,20 +1,11 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Barcode decoder benchmark</title>
-<script src="vendor/zxing-wasm-reader.js"></script>
+<script src="../../batches/static/batches/vendor/zxing-wasm-reader.js"></script>
+<script src="../../batches/static/batches/scanner.js"></script>
 <script src="vendor/zxing-library.min.js"></script>
 <script>
-const wasmReady = ZXingWASM.prepareZXingModule({
-  overrides: { locateFile: (path) => "vendor/" + path },
-  fireImmediately: true,
-});
-
-async function readWithWasm(canvas) {
-  const image = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
-  const results = await ZXingWASM.readBarcodes(image, { formats: ["EAN13"], tryHarder: true });
-  const valid = results.find((r) => r.isValid);
-  return valid ? valid.text : null;
-}
+const wasmReady = Scanner.prepareLibrary("../../batches/static/batches/vendor/");
 
 const hints = new Map([
   [ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.EAN_13]],
@@ -43,20 +34,33 @@ async function loadFrame(file) {
   return canvas;
 }
 
-async function runBenchmark() {
+// pipeline = false repeats round 1: one attempt on the first frame, accepted at once.
+// pipeline = true is the scanner of the application: prepared copies and two agreeing frames.
+async function runBenchmark(pipeline) {
   await wasmReady;
-  const readers = { "zxing-wasm": readWithWasm, "@zxing/library": readWithTypescript };
+  const readers = { "zxing-wasm": Scanner.readWithWasm, "@zxing/library": readWithTypescript };
   const index = await (await fetch("frames/index.json")).json();
   const warmUp = await loadFrame(index[0].file);
-  for (const read of Object.values(readers)) await read(warmUp);
+  for (const read of Object.values(readers)) await Scanner.readFrame(warmUp, read);
 
+  const groups = Map.groupBy(index, (item) => item.condition + item.code);
   const rows = [];
-  for (const item of index) {
-    const canvas = await loadFrame(item.file);
+  for (const shots of groups.values()) {
+    const canvases = await Promise.all(shots.map((shot) => loadFrame(shot.file)));
     for (const [library, read] of Object.entries(readers)) {
-      const start = performance.now();
-      const text = await read(canvas);
-      rows.push({ library, ...item, read: text || "", ms: performance.now() - start });
+      const confirm = Scanner.createConfirmer(pipeline ? 2 : 1);
+      const times = [];
+      let accepted = null;
+      for (const canvas of pipeline ? canvases : canvases.slice(0, 1)) {
+        const start = performance.now();
+        const text = pipeline ? await Scanner.readFrame(canvas, read) : await read(canvas);
+        times.push(performance.now() - start);
+        accepted = confirm(text);
+        if (accepted) break;
+      }
+      rows.push({ library, condition: shots[0].condition, code: shots[0].code,
+        read: accepted || "", frames: times.length,
+        ms: times.reduce((a, b) => a + b, 0) / times.length });
     }
   }
   return rows;

@@ -29,8 +29,8 @@ export function summarise(rows) {
 
 export function toCsv(rows) {
   const lines = rows.map((r) =>
-    [r.library, r.file, r.condition, r.code, r.read, r.ms.toFixed(1)].join(","));
-  return ["library,file,condition,code,read,ms", ...lines].join("\n") + "\n";
+    [r.library, r.condition, r.code, r.read, r.frames, r.ms.toFixed(1)].join(","));
+  return ["library,condition,code,read,frames,ms_per_frame", ...lines].join("\n") + "\n";
 }
 
 export function toMarkdown(summary, browserVersion) {
@@ -38,13 +38,13 @@ export function toMarkdown(summary, browserVersion) {
   const row = (title, value) => `| ${title} | ${summary.map(value).join(" | ")} |`;
   return [
     "# Barcode benchmark results", "",
-    `Chromium ${browserVersion}, 180 frames for each library.`, "",
+    `Chromium ${browserVersion}, 20 codes in each condition.`, "",
     `| Measure | ${names.join(" | ")} |`,
     `|---|${names.map(() => "---").join("|")}|`,
     ...[...REQUIRED, "combined"].map((c) => row(`Read, ${c}`, (s) => `${s.correct[c]} of 20`)),
     row("Wrong codes", (s) => s.wrong),
-    row("Median time, ms", (s) => s.medianMs.toFixed(1)),
-    row("Longest time, ms", (s) => s.maxMs.toFixed(1)),
+    row("Median time per frame, ms", (s) => s.medianMs.toFixed(1)),
+    row("Longest time per frame, ms", (s) => s.maxMs.toFixed(1)),
     row("Criterion met", (s) => (s.passed ? "Yes" : "No")), "",
   ].join("\n");
 }
