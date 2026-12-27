@@ -1,26 +1,20 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Barcode decoder benchmark</title>
-<script src="../../batches/static/batches/vendor/zxing-wasm-reader.js"></script>
+<script src="vendor/zxing-wasm-reader.js"></script>
 <script src="../../batches/static/batches/scanner.js"></script>
-<script src="vendor/zxing-library.min.js"></script>
+<script src="../../batches/static/batches/vendor/zxing-library.min.js"></script>
 <script>
-const wasmReady = Scanner.prepareLibrary("../../batches/static/batches/vendor/");
+const wasmReady = ZXingWASM.prepareZXingModule({
+  overrides: { locateFile: (name) => "vendor/" + name },
+  fireImmediately: true,
+});
 
-const hints = new Map([
-  [ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.EAN_13]],
-  [ZXing.DecodeHintType.TRY_HARDER, true],
-]);
-
-async function readWithTypescript(canvas) {
-  const source = new ZXing.HTMLCanvasElementLuminanceSource(canvas);
-  const bitmap = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(source));
-  try {
-    return new ZXing.MultiFormatReader().decode(bitmap, hints).getText();
-  } catch (error) {
-    if (error instanceof ZXing.NotFoundException) return null;
-    throw error;
-  }
+async function readWithWasm(canvas) {
+  const image = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
+  const results = await ZXingWASM.readBarcodes(image, { formats: ["EAN13"], tryHarder: true });
+  const valid = results.find((result) => result.isValid);
+  return valid ? valid.text : null;
 }
 
 async function loadFrame(file) {
@@ -38,7 +32,7 @@ async function loadFrame(file) {
 // pipeline = true is the scanner of the application: prepared copies and two agreeing frames.
 async function runBenchmark(pipeline) {
   await wasmReady;
-  const readers = { "zxing-wasm": Scanner.readWithWasm, "@zxing/library": readWithTypescript };
+  const readers = { "zxing-wasm": readWithWasm, "@zxing/library": Scanner.readBarcode };
   const index = await (await fetch("frames/index.json")).json();
   const warmUp = await loadFrame(index[0].file);
   for (const read of Object.values(readers)) await Scanner.readFrame(warmUp, read);

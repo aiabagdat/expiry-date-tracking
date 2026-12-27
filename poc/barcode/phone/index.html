@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка сканера</title>
+  <link rel="stylesheet" href="../../../batches/static/batches/vendor/bootstrap.min.css">
+</head>
+<body class="bg-body-tertiary">
+<main class="container-sm py-3" style="max-width: 640px">
+  <h1 class="h3">Проверка сканера</h1>
+  <p>Возьмите 20 разных товаров. Для каждого нажмите «Сканировать» и сравните код на экране с кодом на упаковке. Данные никуда не отправляются.</p>
+  <button class="btn btn-primary btn-lg w-100 mb-2" id="scan">Сканировать</button>
+  <video class="w-100 rounded mb-2" id="camera" playsinline muted hidden></video>
+  <p class="h4" id="code"></p>
+  <div class="mb-3" id="answers" hidden>
+    <button class="btn btn-success" data-answer="correct">Код верный</button>
+    <button class="btn btn-danger" data-answer="wrong">Код неверный</button>
+  </div>
+  <p class="text-danger" id="problem" role="alert"></p>
+  <label class="form-label" for="report">Результат</label>
+  <textarea class="form-control mb-2" id="report" rows="12" readonly></textarea>
+  <button class="btn btn-outline-primary" id="copy">Скопировать результат</button>
+</main>
+<script src="../../../batches/static/batches/vendor/zxing-library.min.js"></script>
+<script src="../../../batches/static/batches/scanner.js"></script>
+<script>
+"use strict";
+const LIMIT_SECONDS = 15;
+const byId = (id) => document.getElementById(id);
+const rows = [];
+let current = null;
+
+function showReport() {
+  const correct = rows.filter((row) => row.result === "correct");
+  const times = correct.map((row) => row.seconds).sort((a, b) => a - b);
+  const middle = times.length ? times[Math.floor(times.length / 2)].toFixed(1) : "-";
+  byId("report").value = [
+    navigator.userAgent,
+    `scans ${rows.length}, correct ${correct.length}, ` +
+      `wrong ${rows.filter((row) => row.result === "wrong").length}, ` +
+      `not read ${rows.filter((row) => row.result === "not read").length}, median ${middle} s`,
+    ...rows.map((row, i) => `${i + 1}; ${row.code}; ${row.seconds.toFixed(1)} s; ${row.result}`),
+  ].join("\n");
+}
+
+function finish(result) {
+  rows.push({ ...current, result });
+  current = null;
+  byId("answers").hidden = true;
+  byId("scan").disabled = false;
+  showReport();
+}
+
+byId("scan").addEventListener("click", async () => {
+  byId("scan").disabled = true;
+  byId("problem").textContent = "";
+  byId("code").textContent = "";
+  byId("camera").hidden = false;
+  const start = performance.now();
+  try {
+    const code = await Scanner.scan(byId("camera"), AbortSignal.timeout(LIMIT_SECONDS * 1000));
+    current = { code: code || "-", seconds: (performance.now() - start) / 1000 };
+    byId("code").textContent = code || `Не прочитан за ${LIMIT_SECONDS} секунд`;
+    if (code) byId("answers").hidden = false;
+    else finish("not read");
+  } catch (error) {
+    byId("problem").textContent = `Камера не работает: ${error.name}`;
+    byId("scan").disabled = false;
+  } finally {
+    byId("camera").hidden = true;
+  }
+});
+byId("answers").addEventListener("click", (event) => {
+  if (event.target.dataset.answer) finish(event.target.dataset.answer);
+});
+byId("copy").addEventListener("click", async () => {
+  byId("report").select();
+  try { await navigator.clipboard.writeText(byId("report").value); } catch { /* text is selected */ }
+});
+</script>
+</body>
+</html>

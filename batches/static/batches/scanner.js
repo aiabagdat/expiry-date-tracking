@@ -81,20 +81,21 @@ const Scanner = (() => {
     };
   }
 
-  function prepareLibrary(folder) {
-    return ZXingWASM.prepareZXingModule({
-      overrides: { locateFile: (name) => folder + name },
-      fireImmediately: true,
-    });
-  }
-
-  async function readWithWasm(canvas) {
-    const image = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
-    const results = await ZXingWASM.readBarcodes(image, {
-      formats: ["EAN13", "EAN8", "UPCA"], tryHarder: true,
-    });
-    const valid = results.find((result) => result.isValid);
-    return valid ? valid.text : null;
+  // Reads one frame with the @zxing/library decoder, chosen in ADR-002.
+  function readBarcode(canvas) {
+    const hints = new Map([
+      [ZXing.DecodeHintType.POSSIBLE_FORMATS,
+        [ZXing.BarcodeFormat.EAN_13, ZXing.BarcodeFormat.EAN_8, ZXing.BarcodeFormat.UPC_A]],
+      [ZXing.DecodeHintType.TRY_HARDER, true],
+    ]);
+    const source = new ZXing.HTMLCanvasElementLuminanceSource(canvas);
+    const bitmap = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(source));
+    try {
+      return new ZXing.MultiFormatReader().decode(bitmap, hints).getText();
+    } catch (error) {
+      if (error instanceof ZXing.NotFoundException) return null;
+      throw error;
+    }
   }
 
   // Opens the back camera and returns the confirmed code, or null when stopped.
@@ -112,7 +113,7 @@ const Scanner = (() => {
         canvas.height = video.videoHeight;
         if (canvas.width) {
           canvas.getContext("2d", { willReadFrequently: true }).drawImage(video, 0, 0);
-          const code = confirm(await readFrame(canvas, readWithWasm));
+          const code = confirm(await readFrame(canvas, readBarcode));
           if (code) return code;
         }
         await new Promise((resolve) => setTimeout(resolve, 50));
@@ -124,5 +125,5 @@ const Scanner = (() => {
     }
   }
 
-  return { createConfirmer, prepareLibrary, readFrame, readWithWasm, scan };
+  return { createConfirmer, readBarcode, readFrame, scan };
 })();
