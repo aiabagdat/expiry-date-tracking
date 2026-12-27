@@ -296,9 +296,12 @@ SC1 and SC8 could be met by warning about every batch. The share of flagged batc
 | Part of the shelf | Checked | Expired | Share |
 | --- | --- | --- | --- |
 | Dairy | About 213 | 7 | About 3.3% |
-| Ready food | Not recorded | 3, all salads | Not available |
+| Ready food | 10 | 3, all salads | 30% |
+| Total | About 223 | 10 | About 4.5% |
 
-This is the first of the four baseline audits. It is not compared with the audit of 20 December, because it is not certain that both counted the same unit, single packages or different products. From the next audit on, the unit is one package, both parts of the shelf are counted completely, and the record states whether expired items were removed, so that an item is not counted twice.
+The ready food consisted of 3 hot dogs, 1 croissant, 4 salads and 2 lunches. This is the first of the four baseline audits. The lower share than on 20 December does not show an improvement, because the conditions differed. The first audit was made at the end of a shift with fewer goods on the shelf, and the second at the start of a shift with a full shelf and a more careful check. The share for ready food is based on only 10 items.
+
+The following audits therefore use the same conditions as on 27 December: the start of a shift, every package on both parts of the shelf, and a note whether expired items were removed, so that an item is not counted twice.
 
 **Data provenance.** For each UMAG export the date, period, store and number of rows are recorded. The files remain outside the public repository.
 
