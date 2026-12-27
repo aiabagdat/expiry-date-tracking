@@ -1,4 +1,4 @@
-digraph{graph[fontname="Liberation Sans",fontsize=13,nodesep=0.45,ranksep=0.6,labelloc=t];node[fontname="Liberation Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#eef3fb",color="#3b5b8c",margin="0.18,0.12"];edge[fontname="Liberation Sans",fontsize=10.5,color="#444444"];rankdir=LR;
+digraph{graph[fontname="Liberation Serif",fontsize=13,nodesep=0.45,ranksep=0.6,labelloc=t];node[fontname="Liberation Serif",fontsize=12,shape=box,style="rounded,filled",fillcolor="#eef3fb",color="#3b5b8c",margin="0.18,0.12"];edge[fontname="Liberation Serif",fontsize=10.5,color="#444444"];rankdir=LR;
 seller[label="Seller\n(own store)",shape=ellipse,style=filled,fillcolor="#fdf3dc",color="#a07a1f"];owner[label="Owner\n(three stores)",shape=ellipse,style=filled,fillcolor="#fdf3dc",color="#a07a1f"];
 sys[label="Expiry Date Tracking System\n[web application]\nRecords expiry dates, warns about\nbatches, supports exchanges",fillcolor="#cfe0f7"];
 umag[label="UMAG retail system\n[external]\nProducts and sales",fillcolor="#eeeeee",color="#777777"];tg[label="Telegram\n[external]\nDelivers messages",fillcolor="#eeeeee",color="#777777"];

@@ -25,7 +25,7 @@ TASKS = [
 ]
 HOURS = [12, 31, 29, 34, 14, 4]
 
-plt.rcParams["font.family"] = "Liberation Sans"
+plt.rcParams["font.family"] = "Times New Roman"
 figure, axes = plt.subplots(figsize=(10, 5.2))
 weeks = [dates.date2num(START + timedelta(weeks=n)) for n in range(9)]
 for row, (_, first, last, colour) in enumerate(TASKS):

@@ -108,7 +108,7 @@
 
 21. **Academic style**
     Prompt: "файл должен выглядеть максимально академическим. без лишних знаков и без лишних не нужных слов" (the file must look as academic as possible, without extra signs and unnecessary words).
-    Purpose: edit the language and format of the whole report. Claude rewrote the text, numbered all sections and tables, and checked that the figures did not change.
+    Purpose: edit the language and format of the whole report. I also sent one of my earlier reports as a sample of the layout. Claude rewrote the text, numbered all sections and tables, and checked that the figures did not change.
     Affected parts: all sections of the report and the three decision records.
 
 ## Verification of Assignment 1
