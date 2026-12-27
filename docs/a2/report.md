@@ -6,7 +6,7 @@ author: "Aisulu Azimkhan"
 
 # Abstract
 
-This report develops the project defined in Assignment 1 into an implementable design. Eight weaknesses of the first report are corrected, and the system is specified by 29 requirements, 22 acceptance tests and a backlog of 150 hours that includes a reserve of 12%. Thirteen risks are assessed by probability, delay and cost. The proposed architecture is a modular monolith, documented in four views and three architecture decision records. A proof of concept compared two barcode libraries on 20 new codes under eight conditions. Neither library satisfied the criterion in every condition, and each returned one wrong code. In a subsequent test on an iPhone, the selected library read 18 of 20 real products without a wrong code, with a median time of 4.2 seconds. The design therefore verifies each code against the product catalogue, displays the product name and retains manual entry. It also supports several products with one barcode, a situation reported for the store studied. The first end-to-end workflow, from the receipt of a batch to its outcome, operates on test data and is covered by 45 automated tests. The plan provides for a working core scenario at the Midterm and a four-week pilot from 18 January 2027.
+This report develops the project defined in Assignment 1 into an implementable design. Eight weaknesses of the first report are corrected, and the system is specified by 29 requirements, 22 acceptance tests and a backlog of 150 hours that includes a reserve of 12%. Thirteen risks are assessed by probability, delay and cost. The architecture is documented in four views and three decision records. A proof of concept compared two barcode libraries on 20 new codes under eight conditions. Neither library satisfied the criterion in every condition, and each returned one wrong code. In a subsequent test on an iPhone, the selected library read 18 of 20 real products without a wrong code, with a median time of 4.2 seconds. The design therefore verifies each code against the product catalogue, displays the product name and retains manual entry. The first end-to-end workflow, from the receipt of a batch to its outcome, operates on test data and is covered by 45 automated tests. The plan provides for a working core scenario at the Midterm and a four-week pilot from 18 January 2027.
 
 # 1. Corrections to Assignment 1
 
@@ -67,7 +67,7 @@ Table 3. Warning periods by product group
 | Bread | Not listed | 1, assumption |
 | Sandwiches and other ready meals | Not listed | 0, assumption |
 
-The storage periods in Table 3 originate from the sanitary rules of Kazakhstan for perishable products (Ministry of Health of the Republic of Kazakhstan, 2010). These rules were repealed in 2021, and the shelf life is now set by the producer and printed on the package. The table therefore serves only to select the initial warning periods and is not used to calculate expiry dates. A warning period of 3 days was assigned to storage periods of 7 days or longer, 2 days to periods of 3 to 6 days, 1 day to periods of more than 24 hours, and 0 days to shorter periods. A batch with a warning period of 0 is displayed on its last day. The system processes dates only, so the printed hour of products with a shelf life in hours must be checked by staff.
+The storage periods in Table 3 originate from the sanitary rules of Kazakhstan for perishable products (Ministry of Health of the Republic of Kazakhstan, 2010). These rules were repealed in 2021, and the shelf life is now set by the producer and printed on the package. The table therefore serves only to select the initial warning periods and is not used to calculate expiry dates. A warning period of 3 days was assigned to storage periods of 7 days or longer, 2 days to periods of 3 to 6 days, 1 day to periods of more than 24 hours, and 0 days to shorter periods. The system processes dates only, so the printed hour of products with a shelf life in hours must be checked by staff.
 
 ## 2.2 Functional Requirements
 
@@ -341,9 +341,9 @@ Table 15. Results of the first weekly audit, 27 December 2026
 | Ready food | 13 | 3, all salads | 23% |
 | Total | About 226 | 10 | About 4.4% |
 
-The lower share of expired items compared with 20 December cannot be interpreted as an improvement, because the conditions differed. The audit of 20 December took place at the end of a shift with fewer goods on the shelf, whereas the audit of 27 December took place at the start of a shift with a full shelf and involved a more careful check. In addition, the share for ready food is based on only 13 items.
+The results of 20 and 27 December are not comparable. The first audit took place at the end of a shift with fewer goods on the shelf, and the second at the start of a shift with a full shelf and a more careful check. The share for ready food is based on only 13 items.
 
-The remaining audits will follow the conditions of 27 December. They will be carried out at the start of a shift and will cover every package on both parts of the shelf. Exact numbers will be recorded, together with a note on whether expired items were removed, so that no item is counted twice.
+The remaining audits will be carried out at the start of a shift and will cover every package on both parts of the shelf. Exact numbers will be recorded, together with a note on whether expired items were removed, so that no item is counted twice.
 
 ## 6.3 Data Management and Limitations
 
@@ -357,15 +357,15 @@ The evaluation covers one store over a short period without a control group. Sea
 
 The system is a modular monolith that consists of one Django application and one PostgreSQL database. This style was justified in Section 4 of Assignment 1 on the basis of Richards and Ford (2020). The architecture is documented in four views. The context, container and component views follow the C4 model, and the data view is an entity relationship diagram. Elements with a dashed border are planned and have not yet been implemented.
 
-![Figure 1. System context: users and external systems](../figures/fig1_context.png){width=95%}
+![Figure 1. System context: users and external systems](../figures/fig1_context.png){width=85%}
 
 Sellers and owners use the same web application (Figure 1). There is no live connection to UMAG. The owner exports Excel files and uploads them, so a failure of UMAG does not interrupt the daily list.
 
-![Figure 2. Containers and deployment](../figures/fig2_containers.png){width=88%}
+![Figure 2. Containers and deployment](../figures/fig2_containers.png){width=80%}
 
 Camera images are processed on the phone and are not transmitted (Figure 2). The database accepts connections only from the application and the morning job. Access keys and the database address are stored in the server environment and not in the repository (SEC-03).
 
-![Figure 3. Components of the web application](../figures/fig3_components.png){width=95%}
+![Figure 3. Components of the web application](../figures/fig3_components.png){width=88%}
 
 The rules BR-01 to BR-05 are implemented as functions without database access, which allows boundary values to be tested directly (Figure 3). All changes to a batch pass through the module batches.services, where they are validated and written to the history. All access decisions are made in the module accounts.access (SEC-02).
 
@@ -386,19 +386,9 @@ Table 16. Main interfaces of the application
 
 ## 7.3 Data Model
 
-![Figure 4. Data model](../figures/fig4_data.png){width=100%}
+![Figure 4. Data model](../figures/fig4_data.png){width=90%}
 
 Each batch belongs to one product and one store (Figure 4). The table BatchEvent records the old and new quantity, the user and the time of each change and provides the data for the owner report. A table of daily warnings (FR-16) will be added together with the morning job. One barcode may belong to several products because some suppliers print the same code on different dishes. Database constraints prevent a negative quantity, a second sales record for the same day and a seller without a store.
-
-## 7.4 Main Workflow
-
-The registration and control of a batch consist of five steps.
-
-1. The seller scans a barcode, and the scanner accepts the code after two equal readings.
-2. The application finds the code in the catalogue and displays the product name. If several products share the code, the seller selects one.
-3. The seller enters the expiry date and quantity. The application checks BR-01 and FR-06 and saves the batch with a history record.
-4. The daily list presents the expired, expiring and at-risk batches of the store each time it is opened.
-5. The seller confirms the quantity or records an outcome. A batch with no remaining units is removed from the list.
 
 # 8. Architecture Decision Records
 
@@ -582,9 +572,9 @@ Table 23. Codes read out of 20 in the synthetic test
 | Longest time for one frame, ms | 13.0 | 83.9 | 65.0 | 212.7 |
 | Criterion met | No | No | No | No |
 
-Neither library satisfied the complete criterion, and the result is therefore negative. In five conditions both libraries read all 20 codes. The results for blur and darkness improved considerably between the rounds, but both libraries remained below 18 of 20 in darkness. All wrong codes had a valid check digit. In round 2 one blurred code was misread identically in two frames, which shows that repeated reading does not guarantee a correct code.
+Neither library satisfied the complete criterion, and the result is therefore negative. The results for blur and darkness improved between the rounds, but both libraries remained below 18 of 20 in darkness. All wrong codes had a valid check digit. In round 2 one blurred code was misread identically in two frames, which shows that repeated reading does not guarantee a correct code.
 
-The library @zxing/library was selected because it read 133 of 140 codes in the required conditions, compared with 125 of 140 for zxing-wasm. A code is accepted only if it exists in the catalogue. The seller verifies the product name, and manual entry is always available (ADR-002).
+The library @zxing/library was selected because it read more codes in the required conditions. The comparison and the safeguards against wrong codes are described in ADR-002.
 
 Synthetic frames do not reproduce the behaviour of a real camera with automatic focus, and the times were measured on a computer. A second stage with 20 real products on an Android phone and an iPhone was therefore planned.
 
@@ -592,13 +582,13 @@ Synthetic frames do not reproduce the behaviour of a real camera with automatic 
 
 On 27 December the author scanned 20 different products in Safari on an iPhone and compared the codes with the packages. The scanner read 18 of the 20 products correctly and returned no wrong code. Two products were not read within the limit of 15 seconds. The first was kefir in a bottle, which was attempted twice, so the total number of scans was 21. The cause of this failure is unknown. The second had a faint barcode printed by the supplier. The median time was 4.2 seconds for the correct scans and 5.1 seconds for all 21 scans, with unread scans included at their full duration. The longest correct scan took 10.0 seconds.
 
-The trigger of R-03, fewer than 18 of 20 products, was not reached, although the result equals the minimum value. A product that cannot be scanned will present the same difficulty at every delivery. Manual entry and search therefore remain necessary for batch registration.
+The trigger of R-03, fewer than 18 of 20 products, was not reached, although the result equals the minimum value. Manual entry and search therefore remain necessary.
 
-A median of 4.2 seconds leaves approximately 10 seconds of the 15 second target of SC7 for entering the date and quantity. The scanner is accepted for the pilot, although it is slower and less reliable than on the synthetic frames in good light. No code in this test was read after 10 seconds, so the application should suggest manual entry at this point. This change and a repeated test of the unread products are included in item 5 of the Week 5 sprint.
+A median of 4.2 seconds leaves approximately 10 seconds of the 15 second target of SC7 for entering the date and quantity. The scanner is accepted for the pilot. No code in this test was read after 10 seconds, so the application should suggest manual entry at this point. This change and a repeated test of the unread products are included in item 5 of the Week 5 sprint.
 
 ## 10.5 Shared Barcodes
 
-One of the products read, a Caesar salad, carries a code with the prefix 978, which is reserved for books. According to the author's knowledge of the store, all salads carry one barcode and all ready lunches also share one, although the dishes differ. The initial design permitted only one product for each barcode and was corrected on the same day. The catalogue is now unique by the combination of barcode and name, and the seller selects the dish from a list after the scan. It is not yet known whether UMAG records the sales of each dish separately. If it does not, the risk of these products is displayed as unknown, while the expiry warning remains available (R-13).
+One of the products read, a Caesar salad, carries a code with the prefix 978, which is reserved for books. According to the author's knowledge of the store, all salads carry one barcode and all ready lunches also share one, although the dishes differ. The initial design permitted only one product for each barcode and was corrected on the same day. The seller now selects the dish from a list after the scan (ADR-002). It is not yet known whether UMAG records the sales of each dish separately (R-13).
 
 ## 10.6 Limitations and Reproduction
 
@@ -727,7 +717,6 @@ Table 29. Effects of the contingency plan
 - Task board: <https://github.com/users/aiabagdat/projects/2>
 - Submission version: commit d4ffdf9
 - Instructions for the application, tests and proof of concept: README.md
-- Key prompts: docs/ai-log.md
 
 ## 14.2 Individual Contribution Statement
 
