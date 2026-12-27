@@ -1,0 +1,45 @@
+{% extends "batches/base.html" %}
+{% block content %}
+<h1 class="h3">{{ store.name }}, {{ today|date:"j E" }}</h1>
+{% if stores|length > 1 %}
+<div class="btn-group mb-3">
+  {% for other in stores %}
+  <a class="btn btn-sm btn-outline-primary {% if other == store %}active{% endif %}" href="?store={{ other.pk }}">{{ other.name }}</a>
+  {% endfor %}
+</div>
+{% endif %}
+<a class="btn btn-primary btn-lg w-100 mb-3" href="{% url 'batch_new' %}?store={{ store.pk }}">Принять товар</a>
+
+{% for item in items %}
+<div class="card mb-3 {% if item.is_expired %}border-danger{% endif %}">
+  <div class="card-body">
+    <h2 class="h5 mb-1">{{ item.batch.product.name }}</h2>
+    <div class="mb-2">
+      {% if item.is_expired %}<span class="badge text-bg-danger">Просрочен</span>
+      {% elif item.days_left == 0 %}<span class="badge text-bg-warning">Последний день</span>
+      {% else %}<span class="badge text-bg-{% if item.is_expiring_soon %}warning{% else %}secondary{% endif %}">Осталось дней: {{ item.days_left }}</span>{% endif %}
+      {% if item.risk == "at_risk" %}<span class="badge text-bg-danger">Не успеет продаться</span>
+      {% elif item.risk == "unknown" %}<span class="badge text-bg-light border">Нет данных о продажах</span>{% endif %}
+      {% if item.batch.is_discounted %}<span class="badge text-bg-info">Скидка</span>{% endif %}
+    </div>
+    <p class="mb-2">Годен до {{ item.batch.expiry_date|date:"d.m.Y" }}. Остаток: {{ item.batch.remaining_quantity|floatformat }}.
+      {% if item.is_expired %}Поставщик: {{ item.batch.product.supplier|default:"не указан" }}.{% endif %}</p>
+    <form method="post" action="{% url 'batch_action' item.batch.pk %}">
+      {% csrf_token %}
+      <label class="form-label" for="quantity{{ item.batch.pk }}">Количество</label>
+      <input class="form-control mb-2" id="quantity{{ item.batch.pk }}" name="quantity" inputmode="decimal" type="number" min="0" step="any">
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-outline-secondary" name="action" value="counted">Осталось</button>
+        <button class="btn btn-outline-success" name="action" value="sold">Продано</button>
+        <button class="btn btn-outline-primary" name="action" value="exchanged">Обменяно</button>
+        {% if not item.is_expired and not item.batch.is_discounted %}
+        <button class="btn btn-outline-warning" name="action" value="discounted">Скидка</button>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+{% empty %}
+<div class="alert alert-success">Сегодня проверять нечего.</div>
+{% endfor %}
+{% endblock %}

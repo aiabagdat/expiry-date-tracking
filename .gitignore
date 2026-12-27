@@ -12,3 +12,4 @@ staticfiles/
 .coverage
 .pytest_cache/
 backups/
+e2e/tmp/
