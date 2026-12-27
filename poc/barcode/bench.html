@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Barcode decoder benchmark</title>
+<script src="vendor/zxing-wasm-reader.js"></script>
+<script src="vendor/zxing-library.min.js"></script>
+<script>
+const wasmReady = ZXingWASM.prepareZXingModule({
+  overrides: { locateFile: (path) => "vendor/" + path },
+  fireImmediately: true,
+});
+
+async function readWithWasm(canvas) {
+  const image = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
+  const results = await ZXingWASM.readBarcodes(image, { formats: ["EAN13"], tryHarder: true });
+  const valid = results.find((r) => r.isValid);
+  return valid ? valid.text : null;
+}
+
+const hints = new Map([
+  [ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.EAN_13]],
+  [ZXing.DecodeHintType.TRY_HARDER, true],
+]);
+
+async function readWithTypescript(canvas) {
+  const source = new ZXing.HTMLCanvasElementLuminanceSource(canvas);
+  const bitmap = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(source));
+  try {
+    return new ZXing.MultiFormatReader().decode(bitmap, hints).getText();
+  } catch (error) {
+    if (error instanceof ZXing.NotFoundException) return null;
+    throw error;
+  }
+}
+
+async function loadFrame(file) {
+  const image = new Image();
+  image.src = "frames/" + file;
+  await image.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = image.width;
+  canvas.height = image.height;
+  canvas.getContext("2d", { willReadFrequently: true }).drawImage(image, 0, 0);
+  return canvas;
+}
+
+async function runBenchmark() {
+  await wasmReady;
+  const readers = { "zxing-wasm": readWithWasm, "@zxing/library": readWithTypescript };
+  const index = await (await fetch("frames/index.json")).json();
+  const warmUp = await loadFrame(index[0].file);
+  for (const read of Object.values(readers)) await read(warmUp);
+
+  const rows = [];
+  for (const item of index) {
+    const canvas = await loadFrame(item.file);
+    for (const [library, read] of Object.entries(readers)) {
+      const start = performance.now();
+      const text = await read(canvas);
+      rows.push({ library, ...item, read: text || "", ms: performance.now() - start });
+    }
+  }
+  return rows;
+}
+</script>
