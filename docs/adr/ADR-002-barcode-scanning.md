@@ -32,6 +32,6 @@ Option C, with four safeguards that follow from the measurements in `poc/barcode
 
 - The proof of concept showed that two equal readings do not exclude a wrong code. Safeguard 3 is therefore required.
 - Strong blur together with low light is not solved. The seller uses safeguard 4 in this case.
-- Decoding one unread frame takes longer than with option B. On an iPhone 18 of 21 real codes were read, none was wrong, and the median time of the correct scans was 4.2 s. Three codes were not read in 15 seconds, so safeguard 4 is needed in daily work.
+- Decoding one unread frame takes longer than with option B. On an iPhone 18 of 20 real products were read, no code was wrong, and the median time of the correct scans was 4.2 s. Two products were not read in 15 seconds, so safeguard 4 is needed in daily work.
 - Option B was not tested on a phone. If the scanner stays too slow after the corrections of Week 5, option B can replace the decoder, because only the function `readBarcode` depends on the library.
 - The library runs in the browser, and no camera picture is sent to the server.

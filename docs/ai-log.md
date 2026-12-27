@@ -94,7 +94,7 @@
 18. **Phone test**
     Prompt: I sent the results of 21 scans that I made on my iPhone with the test page.
     Purpose: add the real measurement to the report.
-    Affected parts: Section 10, risks R-03 and R-13, ADR-002 and the Week 5 plan. I did the scans and the comparison with the packages, and explained that the code with a book prefix belongs to a Caesar salad. Claude calculated the medians and wrote the text.
+    Affected parts: Section 10, risks R-03 and R-13, ADR-002 and the Week 5 plan. I did the scans and the comparison with the packages, and explained which products were not read and that the code with a book prefix belongs to a Caesar salad. Claude calculated the medians and wrote the text.
 
 ## Verification of Assignment 1
 
