@@ -1,5 +1,4 @@
 from django.contrib import messages
-from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -78,12 +77,13 @@ def batch_action(request, pk):
 
 @require_GET
 def product_search(request):
-    """Products with this exact barcode, or with this text in the name."""
+    """All products with this exact barcode, or up to 10 with this text in the name."""
     query = request.GET.get("q", "").strip()
     if len(query) < 2:
         return JsonResponse({"products": []})
-    products = Product.objects.filter(Q(barcode=query) | Q(name__icontains=query))
-    products = products.order_by("name")[:10]
+    products = Product.objects.filter(barcode=query).order_by("name")
+    if not products:
+        products = Product.objects.filter(name__icontains=query).order_by("name")[:10]
     return JsonResponse(
         {"products": [{"id": p.pk, "name": p.name, "barcode": p.barcode} for p in products]}
     )

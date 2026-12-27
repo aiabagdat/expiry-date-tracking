@@ -96,6 +96,11 @@
     Purpose: add the real measurement to the report.
     Affected parts: Section 10, risks R-03 and R-13, ADR-002 and the Week 5 plan. I did the scans and the comparison with the packages, and explained which products were not read and that the code with a book prefix belongs to a Caesar salad. Claude calculated the medians and wrote the text.
 
+19. **One barcode for several dishes**
+    Prompt: "там одинаковые штрих-коды у всех салатов и у всех обедов одинаковый штрих-код, хотя там внутри разные блюда" (all salads have the same barcode and all lunches have the same barcode, although the dishes inside are different).
+    Purpose: correct the design, which allowed one product for each barcode. Claude proposed the list of dishes and changed the code and tests.
+    Affected parts: FR-02, FR-05, AT-02, AT-05, R-13, Figure 4, ADR-002, Section 10 and the folders `catalogue`, `batches`, `tests` and `e2e`.
+
 ## Verification of Assignment 1
 
 All facts about the stores come from me and my parents. I opened and checked every reference. I read and edited all AI-assisted text and can explain every part of it.

@@ -39,9 +39,8 @@ def owner(stores):
 @pytest.fixture
 def make_product(db):
     def make(number=1, **fields):
-        return Product.objects.create(
-            barcode=f"20000000000{number:02d}", name=f"Product {number}", **fields
-        )
+        fields.setdefault("barcode", f"20000000000{number:02d}")
+        return Product.objects.create(name=f"Product {number}", **fields)
 
     return make
 

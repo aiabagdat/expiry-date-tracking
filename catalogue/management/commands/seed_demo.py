@@ -19,6 +19,9 @@ PRODUCTS = [
     ("Кефир 1 л", "2000000000022", "Кефир", "Поставщик А", 4),
     ("Сметана 400 г", "2000000000039", "Сметана", "Поставщик Б", 1),
     ("Сэндвич с курицей", "2000000000046", "Готовая еда", None, None),
+    # Two dishes with one barcode, as some suppliers print them.
+    ("Салат Оливье", "2000000000053", "Готовая еда", "Поставщик В", None),
+    ("Салат Цезарь", "2000000000053", "Готовая еда", "Поставщик В", None),
 ]
 WARNING_DAYS = {"Йогурт": 3, "Кефир": 3, "Сметана": 2, "Готовая еда": 0}
 
@@ -60,7 +63,7 @@ class Command(BaseCommand):
                     for day in range(1, 29)
                 )
 
-        yoghurt, kefir, cream, sandwich = products
+        yoghurt, kefir, cream, sandwich, *_ = products
         for product, days, quantity in [
             (yoghurt, 10, 50), (kefir, 2, 6), (sandwich, 0, 5), (yoghurt, 9, 5),
         ]:

@@ -26,13 +26,19 @@ class ProductGroup(models.Model):
 
 
 class Product(models.Model):
-    barcode = models.CharField(max_length=14, unique=True)
+    # Suppliers of ready meals print one barcode on several dishes, so it is not unique.
+    barcode = models.CharField(max_length=14, db_index=True)
     name = models.CharField(max_length=300)
     supplier = models.ForeignKey(Supplier, null=True, blank=True, on_delete=models.SET_NULL)
     group = models.ForeignKey(ProductGroup, null=True, blank=True, on_delete=models.SET_NULL)
     is_perishable = models.BooleanField(default=False)
 
     DEFAULT_WARNING_DAYS = 3
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["barcode", "name"], name="one_product_per_code_and_name")
+        ]
 
     def __str__(self):
         return self.name

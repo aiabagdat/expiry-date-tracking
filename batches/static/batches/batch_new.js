@@ -23,19 +23,24 @@
 
   // The number of the request keeps a slow old answer from replacing a newer one.
   let latest = 0;
+
+  function showChoices(products) {
+    results.replaceChildren(...products.map((product) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "list-group-item list-group-item-action";
+      button.textContent = product.name;
+      button.addEventListener("click", () => choose(product));
+      return button;
+    }));
+  }
+
   search.addEventListener("input", async () => {
     const request = ++latest;
     try {
       const products = await find(search.value);
       if (request !== latest) return;
-      results.replaceChildren(...products.map((product) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "list-group-item list-group-item-action";
-        button.textContent = product.name;
-        button.addEventListener("click", () => choose(product));
-        return button;
-      }));
+      showChoices(products);
     } catch {
       problem.textContent = "Поиск не работает. Проверьте интернет.";
     }
@@ -54,9 +59,16 @@
       const code = await Scanner.scan(camera, scanning.signal);
       if (code) {
         // The code is used only if it is in the catalogue. The seller then checks the name.
-        const product = (await find(code)).find((item) => item.barcode === code);
-        if (product) choose(product);
-        else problem.textContent = `Код ${code} не найден. Сканируйте ещё раз или введите название.`;
+        latest++;
+        search.value = "";
+        const products = (await find(code)).filter((item) => item.barcode === code);
+        if (products.length === 1) choose(products[0]);
+        else if (products.length > 1) {
+          // Several dishes share this code. The earlier choice must not be saved by mistake.
+          byId("id_product").value = "";
+          byId("selected").textContent = "Выберите товар из списка выше";
+          showChoices(products);
+        } else problem.textContent = `Код ${code} не найден. Сканируйте ещё раз или введите название.`;
       }
     } catch {
       problem.textContent = "Камера не работает. Введите штрихкод или название.";

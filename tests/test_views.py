@@ -2,6 +2,7 @@ from datetime import date
 
 import pytest
 from django.contrib.auth import get_user_model
+from django.db import IntegrityError
 from django.urls import reverse
 
 from batches.models import Batch
@@ -59,6 +60,21 @@ def test_at05_search_by_code_and_by_name(client, seller, make_product):
         [found] = client.get(SEARCH, {"q": query}).json()["products"]
         assert found["id"] == product.pk
     assert client.get(SEARCH, {"q": "P"}).json()["products"] == []
+
+
+def test_at05_shared_barcode_returns_every_dish(client, seller, make_product):
+    code = "2000000000053"
+    for number in range(12):
+        make_product(number, barcode=code)
+    client.force_login(seller)
+    found = client.get(SEARCH, {"q": code}).json()["products"]
+    assert len(found) == 12
+
+
+def test_same_barcode_and_name_is_refused(make_product):
+    make_product(7)
+    with pytest.raises(IntegrityError):
+        make_product(7)
 
 
 def test_core_workflow_from_receipt_to_outcome(client, seller, stores, make_product, today):

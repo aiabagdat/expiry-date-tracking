@@ -55,6 +55,22 @@ try {
   await page.getByText("Записано: Йогурт клубничный").waitFor();
   assert.equal(await card.count(), 0);
 
+  // One barcode on two dishes: the seller chooses the dish, and the earlier choice is cleared.
+  await page.getByRole("link", { name: "Принять товар" }).click();
+  await page.waitForLoadState("load");
+  await page.getByLabel("Или введите штрихкод или название").fill("Кефир");
+  await page.getByRole("button", { name: "Кефир 1 л" }).click();
+  await page.evaluate(() => { Scanner.scan = async () => "2000000000053"; });
+  await page.getByRole("button", { name: "Сканировать штрихкод" }).click();
+  await page.getByRole("button", { name: "Салат Оливье" }).waitFor();
+  assert.equal(await page.locator("#id_product").inputValue(), "");
+  await picture("shared_barcode");
+  await page.getByRole("button", { name: "Салат Цезарь" }).click();
+  await page.getByLabel("Годен до").fill(tomorrow);
+  await page.getByLabel("Количество").fill("4");
+  await page.getByRole("button", { name: "Сохранить" }).click();
+  await page.getByText("Сохранено: Салат Цезарь").waitFor();
+
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   assert.equal(overflow, false, "the page scrolls sideways at 360 pixels");
