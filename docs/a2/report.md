@@ -6,7 +6,7 @@ author: "Aisulu Azimkhan"
 
 # Abstract
 
-This report turns the project defined in Assignment 1 into an implementable design. It corrects eight weak points of the first report and specifies 29 requirements, 22 acceptance tests and a backlog of 150 hours with a reserve of 12%. Thirteen risks are assessed by probability, delay and cost. The design is a modular monolith described by four views and three architecture decisions. A proof of concept measured two barcode libraries on 20 new codes under eight conditions. Neither library met the criterion in every condition, and both returned one wrong code. In a first test on an iPhone, the chosen library read 18 of 20 real products and returned no wrong code, with a median of 4.2 seconds. The design therefore checks each code against the catalogue, shows the product name and keeps manual entry. A first end-to-end workflow, from receiving a batch to recording its outcome, runs on test data and is covered by 43 automated tests. The plan leads to a working core scenario at the Midterm and a four-week pilot from 18 January 2027.
+This report turns the project defined in Assignment 1 into an implementable design. It corrects eight weak points of the first report and specifies 29 requirements, 22 acceptance tests and a backlog of 150 hours with a reserve of 12%. Thirteen risks are assessed by probability, delay and cost. The design is a modular monolith described by four views and three architecture decisions. A proof of concept measured two barcode libraries on 20 new codes under eight conditions. Neither library met the criterion in every condition, and both returned one wrong code. In a first test on an iPhone, the chosen library read 18 of 20 real products and returned no wrong code, with a median of 4.2 seconds. The design therefore checks each code against the catalogue, shows the product name and keeps manual entry. It also lets the seller choose a product when several dishes share one barcode, as was found in the store. A first end-to-end workflow, from receiving a batch to recording its outcome, runs on test data and is covered by 45 automated tests. The plan leads to a working core scenario at the Midterm and a four-week pilot from 18 January 2027.
 
 # 1. Corrections to Assignment 1
 
@@ -71,7 +71,7 @@ The storage periods come from the sanitary rules of Kazakhstan on perishable pro
 | FR-02 | The system shall import the product catalogue from a UMAG Excel export. | All 13,210 products are either saved or listed as rejected with a reason. A repeated import creates no duplicates. | Must |
 | FR-03 | The owner shall mark perishable products by supplier or individually and set a warning period per product group. | A marked supplier makes all its products perishable, and a changed period affects the next daily list. | Must |
 | FR-04 | The system shall import UMAG sales and calculate average daily sales. | The average matches a manual calculation for 10 sampled products. | Must |
-| FR-05 | A seller shall register a batch by scanning a barcode or searching by code or name, then entering the expiry date and quantity. | The batch is saved for the seller's store, and registration is possible without a camera. | Must |
+| FR-05 | A seller shall register a batch by scanning a barcode or searching by code or name, then entering the expiry date and quantity. | The batch is saved for the seller's store, registration is possible without a camera, and a barcode shared by several products opens a list to choose from. | Must |
 | FR-06 | The system shall reject invalid batches. | A missing date, a past date and a quantity of 0 or less are rejected with a clear message. | Must |
 | FR-07 | The system shall show each store a daily list of expired, expiring and at-risk batches ordered by expiry date. | The list contains exactly the open batches defined by BR-01, BR-02 and BR-04. | Must |
 | FR-08 | The system shall flag batches at risk of not selling in time. | Flags match BR-04 and BR-05 on the test data. | Must |
@@ -116,10 +116,10 @@ Section 11 shows which tests have already been run. Unless stated otherwise, tod
 | Test | Requirements | Input or conditions | Expected result |
 | --- | --- | --- | --- |
 | AT-01 | FR-01, SEC-01, SEC-02 | A seller of store 1 opens a batch of store 2 by its address. An anonymous user opens the daily list. | The seller receives an error without data. The anonymous user is sent to login. |
-| AT-02 | FR-02, SEC-04 | A file with 5 valid rows, 1 row without a name and 1 repeated barcode is imported twice. | 5 products are saved once, 2 rows are listed with reasons, and no price columns are stored. |
+| AT-02 | FR-02, SEC-04 | A file with 5 valid rows, 1 row without a name and 1 exact copy of a row is imported twice. Two of the valid rows have the same barcode and different names. | 5 products are saved once, 2 rows are listed with reasons, and no price columns are stored. |
 | AT-03 | FR-03 | The owner marks a supplier with 3 products as perishable and sets a 5 day warning period for their group. | All 3 products become perishable. A batch with 5 days left appears in the list. |
 | AT-04 | FR-04, BR-03, BR-05 | 56 units were sold in 28 days. Another product has no sales. | The average is 2.0 per day. The other product has unknown risk. |
-| AT-05 | FR-05 | A known barcode is scanned. Then the camera is denied and the same code is typed. | Both ways open the same product and save a batch for the seller's store. |
+| AT-05 | FR-05 | A known barcode is scanned. Then the camera is denied and the same code is typed. A barcode shared by two dishes is also scanned. | Both ways open the same product and save a batch for the seller's store. For the shared barcode the seller must choose a dish before saving. |
 | AT-06 | FR-06 | Quantities 0 and 1. Expiry dates 9 and 10 January. No expiry date. | Quantity 1 and 10 January are accepted. All other values are rejected. |
 | AT-07 | FR-07, BR-01, BR-02 | Batches of 1 unit of different products expire on 9, 10, 13 and 14 January. A batch of 50 units expires on 20 January. | 9 January is expired, 10 and 13 January are expiring soon, and 14 January is not listed. 20 January is listed as at risk. |
 | AT-08 | FR-08, BR-04 | The four cases in the decision table below. | The flags in the decision table. |
@@ -240,11 +240,11 @@ Probability levels are 1 (10%), 2 (30%), 3 (50%), 4 (70%) and 5 (90%). Impact le
 | R-10 | Technical | The database is lost or damaged. | Pilot data is lost. | 1 (10%) | 8 | 3 | 3 Low | 0.8 |
 | R-11 | Technical | The scanner reads a wrong code that has a valid check digit. | A batch is saved for the wrong product. | 1 (10%) | 6 | 3 | 3 Low | 0.6 |
 | R-12 | Legal | Personal data of staff is stored on a server outside Kazakhstan. | The hosting must be changed before the pilot. | 2 (30%) | 8 | 3 | 6 Medium | 2.4 |
-| R-13 | Data | A supplier uses the same self-made barcode for several products. | Scanning opens the wrong product, or the import rejects the second one. | 2 (30%) | 4 | 2 | 4 Low | 1.2 |
+| R-13 | Data | All salads share one barcode, and all lunches share one, so UMAG may not record sales of each dish. | The risk flag cannot be calculated for a dish, or a seller chooses the wrong dish. | 3 (50%) | 4 | 2 | 6 Medium | 2.0 |
 
-**Changes after the proof of concept.** R-01 was reduced from 70% to 50%, because the core workflow already works on test data. In the iPhone test 18 of 20 products were read, so the trigger of R-03 was not reached. Its probability stays at 50%, because the result is exactly at the limit and Android has not been tested. R-11 was added because wrong codes were observed in the measurements, R-12 was added during the design of staff accounts, and R-13 was added because the iPhone test included a salad with a barcode prefix reserved for books.
+**Changes after the proof of concept.** R-01 was reduced from 70% to 50%, because the core workflow already works on test data. In the iPhone test 18 of 20 products were read, so the trigger of R-03 was not reached. Its probability stays at 50%, because the result is exactly at the limit and Android has not been tested. R-11 was added because wrong codes were observed in the measurements, R-12 was added during the design of staff accounts, and R-13 was added because the iPhone test led to the finding that different dishes share one barcode.
 
-The expected delays add up to 42.5 hours before mitigation, which is more than the 18 hour reserve. The reserve alone is therefore not sufficient, and P2 items are scheduled after the pilot start so that they can be postponed.
+The expected delays add up to 43.3 hours before mitigation, which is more than the 18 hour reserve. The reserve alone is therefore not sufficient, and P2 items are scheduled after the pilot start so that they can be postponed.
 
 ## Financial exposure
 
@@ -268,7 +268,7 @@ Two months would cost (7 + 6) × 2 = 26 USD. With a probability of 50%, the expe
 | R-10 | A. Azimkhan | Reduce | Back up daily and test a restore before the pilot. | A daily backup is missing. | Restore the last backup and re-enter one day from UMAG receipts. |
 | R-11 | A. Azimkhan | Reduce | Accept only codes from the catalogue and show the product name before saving. | A seller reports a wrong product. | Turn scanning off and use search until the cause is found. |
 | R-12 | A. Azimkhan | Avoid | Store codes instead of names (ADR-003) and ask the supervisor to confirm. | The supervisor does not accept codes. | Move the database to a provider in Kazakhstan. |
-| R-13 | A. Azimkhan | Reduce | List repeated barcodes during the product import and show the product name before saving. | The import or a seller finds one barcode on two products. | Allow several products for one barcode and let the seller choose from a list. |
+| R-13 | A. Azimkhan | Reduce | Let the seller choose the dish from a list and check these products in the first UMAG export. | UMAG has one product for several dishes. | Register the batch for the shared product and show its risk as unknown. |
 
 # 6. Evaluation protocol
 
@@ -320,18 +320,18 @@ The rules BR-01 to BR-05 are separate functions without a database, which makes 
 | GET / | Store, optional | Daily list of the store | 403 for another store |
 | POST /batches/new/ | Product, expiry date, quantity | New batch and history record | Message for invalid data |
 | POST /batches/{id}/action/ | Counted, sold, exchanged or discounted; quantity | Changed batch and history record | 404 for a batch of another store |
-| GET /products/search/ | Barcode or part of a name | Up to 10 products in JSON | Empty list |
+| GET /products/search/ | Barcode or part of a name | All products with the barcode or up to 10 by name, in JSON | Empty list |
 | UMAG import, planned | Excel file | Saved and rejected rows | List of reasons for each row |
 | Telegram Bot API, planned | Message text and chat | Delivery status | 3 retries and a log record |
 
 ![Figure 4. Data model.](../figures/fig4_data.png){width=100%}
 
-A batch belongs to one product and one store. The table BatchEvent keeps the old and new quantity, the user and the time of each change and supplies the data for the owner report. A table of daily warnings (FR-16) will be added with the morning job. The database itself refuses a negative quantity, a second sales row for the same day and a seller without a store.
+A batch belongs to one product and one store. The table BatchEvent keeps the old and new quantity, the user and the time of each change and supplies the data for the owner report. A table of daily warnings (FR-16) will be added with the morning job. A barcode may belong to several products, because some suppliers print one code on different dishes. The database itself refuses a negative quantity, a second sales row for the same day and a seller without a store.
 
 **Main workflow.** The numbers show the path of one batch through the components.
 
 1. The seller scans a barcode. The scanner accepts a code after two equal readings.
-2. The application looks up the code in the catalogue and shows the product name.
+2. The application looks up the code in the catalogue and shows the product name. If several products share the code, the seller chooses one.
 3. The seller enters the expiry date and quantity. `register_batch` checks BR-01 and FR-06 and saves the batch with a history record.
 4. Every time the page is opened, `daily_list` selects expired, expiring and at-risk batches of the store.
 5. The seller confirms the quantity or records an outcome. When nothing remains, the batch leaves the list.
@@ -399,7 +399,7 @@ Option C, with four safeguards that follow from the measurements in `poc/barcode
 
 1. A frame that is not read is tried again as a half-size and as a sharpened copy.
 2. A code must be read in two frames.
-3. A code is used only if it exists in the product catalogue, and the seller sees the product name before saving.
+3. A code is used only if it exists in the product catalogue, and the seller sees the product name before saving. If several products share the code, the seller chooses one from a list.
 4. The seller can always type the barcode or search by name.
 
 **Consequences**
@@ -408,6 +408,7 @@ Option C, with four safeguards that follow from the measurements in `poc/barcode
 - Strong blur together with low light is not solved. The seller uses safeguard 4 in this case.
 - Decoding one unread frame takes longer than with option B. On an iPhone 18 of 20 real products were read, no code was wrong, and the median time of the correct scans was 4.2 s. Two products were not read in 15 seconds, so safeguard 4 is needed in daily work.
 - Option B was not tested on a phone. If the scanner stays too slow after the corrections of Week 5, option B can replace the decoder, because only the function `readBarcode` depends on the library.
+- In the store all salads share one barcode, and all ready lunches share one. A barcode therefore does not identify a product, and the catalogue is unique by barcode and name together.
 - The library runs in the browser, and no camera picture is sent to the server.
 
 ## ADR-003: Staff accounts and the place of data storage
@@ -509,7 +510,7 @@ The list was prepared from published copies of the laws. The supervisor has not 
 
 The trigger of R-03 is fewer than 18 of 20, so it was not reached, but the result is exactly at the limit. A product that cannot be scanned will cause the same problem at every delivery. Manual entry and search therefore remain a required part of batch registration.
 
-**Codes made by suppliers.** One of the products that were read, a Caesar salad, has a code with the prefix 978, which is reserved for books. The code was read correctly. According to the author, the supplier probably makes these codes, but this has not been confirmed. Such a code may be shared by several products, and scanning would then open the wrong product even when the code is read correctly. This was added to the risk register as R-13. At present the catalogue allows only one product for each barcode.
+**One barcode for several products.** One of the products that were read, a Caesar salad, has a code with the prefix 978, which is reserved for books. The author then checked the store and found that all salads carry one barcode and all ready lunches also share one, although the dishes differ. The first design allowed only one product for each barcode, so it was corrected on the same day. The catalogue is now unique by barcode and name together, and the seller chooses the dish from a list after the scan. It is not yet known whether UMAG records the sales of each dish separately. If it does not, the risk flag shows unknown for these products, but the warning about the expiry date still works (R-13).
 
 **Meaning for the project.** A median of 4.2 seconds leaves about 10 seconds of the 15 second target (SC7) for the date and quantity. The scanner is accepted for the pilot, but it is slower and less reliable than on the synthetic frames in good light. The page should suggest manual entry after 10 seconds, because no code in this test was read later. This change and a new test of the unread products are part of task #5 in Week 5.
 
@@ -527,10 +528,10 @@ The first end-to-end workflow works on invented test data: login, receiving a ba
 
 | Evidence | Result |
 | --- | --- |
-| Automated Python tests | 43 passed on SQLite and on PostgreSQL 16 |
+| Automated Python tests | 45 passed on SQLite and on PostgreSQL 16 |
 | Line coverage | 98% of the application modules |
 | Browser test of the whole workflow | Passed at a width of 360 pixels with a simulated camera |
-| Automatic run on GitHub | [Passed for commit 734040f](https://github.com/aiabagdat/expiry-date-tracking/actions/runs/52056340045) |
+| Automatic run on GitHub | [Passed for commit 9ba27ec](https://github.com/aiabagdat/expiry-date-tracking/actions/runs/52060803494) |
 | Early performance check with 5,000 batches | 95th percentile 0.27 s for the server response on the development computer |
 
 **Table 8. State of the acceptance tests**
@@ -618,13 +619,13 @@ The expected value is (optimistic + 4 × most likely + pessimistic) / 6. The six
 
 - Repository: <https://github.com/aiabagdat/expiry-date-tracking>
 - Task board: <https://github.com/users/aiabagdat/projects/2>
-- Submission version: commit d248086
+- Submission version: commit 9ba27ec
 - Instructions to run the application, tests and proof of concept: README.md
 - Key prompts: docs/ai-log.md
 
 ## 14.2 Individual contribution statement
 
-This is an individual project by Aisulu Azimkhan. The author chose the problem, supplied the knowledge of the stores and their data, carried out the shelf audit of 20 December and the iPhone test of 27 December, set the sale rule for the last day, confirmed the available time and is responsible for all decisions. The text, diagrams and code were drafted with an AI assistant, as described below.
+This is an individual project by Aisulu Azimkhan. The author chose the problem, supplied the knowledge of the stores and their data, carried out the shelf audit of 20 December and the iPhone test of 27 December, found that several dishes share one barcode, set the sale rule for the last day, confirmed the available time and is responsible for all decisions. The text, diagrams and code were drafted with an AI assistant, as described below.
 
 ## 14.3 AI use statement
 
