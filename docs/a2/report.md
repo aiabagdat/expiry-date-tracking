@@ -291,6 +291,15 @@ SC1 and SC8 could be met by warning about every batch. The share of flagged batc
 
 **Baseline.** One audit is planned for each week from 21 December to 17 January. The spot audit of 20 December (9 expired among about 40 to 50 items) is reported as preliminary evidence, because the number of items was approximate. Audits record exact numbers, and results are also given as a share of items checked.
 
+**First weekly audit, 27 December.** The author checked the shelf with dairy products (yoghurt, kefir, milk, cottage cheese, curd snacks and sour cream) and the ready food (sandwiches, lunches and salads).
+
+| Part of the shelf | Checked | Expired | Share |
+| --- | --- | --- | --- |
+| Dairy | About 213 | 7 | About 3.3% |
+| Ready food | Not recorded | 3, all salads | Not available |
+
+This is the first of the four baseline audits. It is not compared with the audit of 20 December, because it is not certain that both counted the same unit, single packages or different products. From the next audit on, the unit is one package, both parts of the shelf are counted completely, and the record states whether expired items were removed, so that an item is not counted twice.
+
 **Data provenance.** For each UMAG export the date, period, store and number of rows are recorded. The files remain outside the public repository.
 
 **Preventing leakage.** The averages behind each flag use only sales dated before the day of the flag. Generated batches are used for tests and performance only and never for SC1, SC2 or SC8.
@@ -625,7 +634,7 @@ The expected value is (optimistic + 4 × most likely + pessimistic) / 6. The six
 
 ## 14.2 Individual contribution statement
 
-This is an individual project by Aisulu Azimkhan. The author chose the problem, supplied the knowledge of the stores and their data, carried out the shelf audit of 20 December and the iPhone test of 27 December, reported that several dishes share one barcode, set the sale rule for the last day, confirmed the available time and is responsible for all decisions. The text, diagrams and code were drafted with an AI assistant, as described below.
+This is an individual project by Aisulu Azimkhan. The author chose the problem, supplied the knowledge of the stores and their data, carried out the shelf audits of 20 and 27 December and the iPhone test of 27 December, reported that several dishes share one barcode, set the sale rule for the last day, confirmed the available time and is responsible for all decisions. The text, diagrams and code were drafted with an AI assistant, as described below.
 
 ## 14.3 AI use statement
 

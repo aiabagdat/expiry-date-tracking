@@ -101,6 +101,11 @@
     Purpose: correct the design, which allowed one product for each barcode. Claude proposed the list of dishes and changed the code and tests.
     Affected parts: FR-02, FR-05, AT-02, AT-05, R-13, Figure 4, ADR-002, Section 10 and the folders `catalogue`, `batches`, `tests` and `e2e`.
 
+20. **Shelf audit of 27 December**
+    Prompt: I sent my count of expired products for the dairy shelf and the ready food.
+    Purpose: record the first weekly baseline audit. I did the count. Claude calculated the share and wrote the text.
+    Affected parts: Section 6.
+
 ## Verification of Assignment 1
 
 All facts about the stores come from me and my parents. I opened and checked every reference. I read and edited all AI-assisted text and can explain every part of it.
