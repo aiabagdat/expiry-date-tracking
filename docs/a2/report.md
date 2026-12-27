@@ -6,7 +6,7 @@ author: "Aisulu Azimkhan"
 
 # Abstract
 
-This report turns the project defined in Assignment 1 into an implementable design. It corrects eight weak points of the first report and specifies 29 requirements, 22 acceptance tests and a backlog of 150 hours with a reserve of 12%. Twelve risks are assessed by probability, delay and cost. The design is a modular monolith described by four views and three architecture decisions. A proof of concept measured two barcode libraries on 20 new codes under eight conditions. Neither library met the criterion in every condition, and both returned one wrong code. In a first test on an iPhone, the chosen library read 18 of 21 real codes, none of them wrong, with a median of 4.2 seconds. The design therefore checks each code against the catalogue, shows the product name and keeps manual entry. A first end-to-end workflow, from receiving a batch to recording its outcome, runs on test data and is covered by 43 automated tests. The plan leads to a working core scenario at the Midterm and a four-week pilot from 18 January 2027.
+This report turns the project defined in Assignment 1 into an implementable design. It corrects eight weak points of the first report and specifies 29 requirements, 22 acceptance tests and a backlog of 150 hours with a reserve of 12%. Thirteen risks are assessed by probability, delay and cost. The design is a modular monolith described by four views and three architecture decisions. A proof of concept measured two barcode libraries on 20 new codes under eight conditions. Neither library met the criterion in every condition, and both returned one wrong code. In a first test on an iPhone, the chosen library read 18 of 21 real codes, none of them wrong, with a median of 4.2 seconds. The design therefore checks each code against the catalogue, shows the product name and keeps manual entry. A first end-to-end workflow, from receiving a batch to recording its outcome, runs on test data and is covered by 43 automated tests. The plan leads to a working core scenario at the Midterm and a four-week pilot from 18 January 2027.
 
 # 1. Corrections to Assignment 1
 
@@ -240,10 +240,11 @@ Probability levels are 1 (10%), 2 (30%), 3 (50%), 4 (70%) and 5 (90%). Impact le
 | R-10 | Technical | The database is lost or damaged. | Pilot data is lost. | 1 (10%) | 8 | 3 | 3 Low | 0.8 |
 | R-11 | Technical | The scanner reads a wrong code that has a valid check digit. | A batch is saved for the wrong product. | 1 (10%) | 6 | 3 | 3 Low | 0.6 |
 | R-12 | Legal | Personal data of staff is stored on a server outside Kazakhstan. | The hosting must be changed before the pilot. | 2 (30%) | 8 | 3 | 6 Medium | 2.4 |
+| R-13 | Data | A supplier uses the same self-made barcode for several products. | Scanning opens the wrong product, or the import rejects the second one. | 2 (30%) | 4 | 2 | 4 Low | 1.2 |
 
-**Changes after the proof of concept.** R-01 was reduced from 70% to 50%, because the core workflow already works on test data. The trigger of R-03 was reached in the iPhone test, where 17 of the first 20 codes were read, so manual entry and search are in use as the contingency. Its probability stays at 50%, because no wrong code was returned and the median time still fits SC7, but Android has not been tested. R-11 was added because wrong codes were observed in the measurements, and R-12 was added during the design of staff accounts.
+**Changes after the proof of concept.** R-01 was reduced from 70% to 50%, because the core workflow already works on test data. The trigger of R-03 was reached in the iPhone test, where 17 of the first 20 codes were read, so manual entry and search are in use as the contingency. Its probability stays at 50%, because no wrong code was returned and the median time still fits SC7, but Android has not been tested. R-11 was added because wrong codes were observed in the measurements, R-12 was added during the design of staff accounts, and R-13 was added because the iPhone test included a salad with a barcode prefix reserved for books.
 
-The expected delays add up to 41.3 hours before mitigation, which is more than the 18 hour reserve. The reserve alone is therefore not sufficient, and P2 items are scheduled after the pilot start so that they can be postponed.
+The expected delays add up to 42.5 hours before mitigation, which is more than the 18 hour reserve. The reserve alone is therefore not sufficient, and P2 items are scheduled after the pilot start so that they can be postponed.
 
 ## Financial exposure
 
@@ -267,6 +268,7 @@ Two months would cost (7 + 6) × 2 = 26 USD. With a probability of 50%, the expe
 | R-10 | A. Azimkhan | Reduce | Back up daily and test a restore before the pilot. | A daily backup is missing. | Restore the last backup and re-enter one day from UMAG receipts. |
 | R-11 | A. Azimkhan | Reduce | Accept only codes from the catalogue and show the product name before saving. | A seller reports a wrong product. | Turn scanning off and use search until the cause is found. |
 | R-12 | A. Azimkhan | Avoid | Store codes instead of names (ADR-003) and ask the supervisor to confirm. | The supervisor does not accept codes. | Move the database to a provider in Kazakhstan. |
+| R-13 | A. Azimkhan | Reduce | List repeated barcodes during the product import and show the product name before saving. | The import or a seller finds one barcode on two products. | Allow several products for one barcode and let the seller choose from a list. |
 
 # 6. Evaluation protocol
 
@@ -505,7 +507,9 @@ The list was prepared from published copies of the laws. The supervisor has not 
 
 **Second stage on an iPhone.** On 27 December the author made 21 scans in Safari on an iPhone and compared the codes with the packages. The scanner read 18 codes correctly and returned no wrong code. Three codes were not read within the limit of 15 seconds. The median time was 4.2 seconds for the correct scans and 5.1 seconds for all 21 scans, with unread scans counted at their full time. The longest correct scan took 10.0 seconds.
 
-The planned sample was 20 products, and 17 of the first 20 codes were read. One of the 21 scans had the prefix 978, which is used for books, and without it the result is also 17 of 20. The trigger of R-03 is fewer than 18 of 20, so it was reached. Manual entry and search therefore remain a required part of batch registration.
+The planned sample was 20 products, and 17 of the first 20 codes were read. The trigger of R-03 is fewer than 18 of 20, so it was reached. Manual entry and search therefore remain a required part of batch registration.
+
+**Codes made by suppliers.** One of the products, a Caesar salad, has a code with the prefix 978, which is reserved for books. The code was read correctly. According to the author, the supplier probably makes these codes, but this has not been confirmed. Such a code may be shared by several products, and scanning would then open the wrong product even when the code is read correctly. This was added to the risk register as R-13. At present the catalogue allows only one product for each barcode.
 
 **Meaning for the project.** A median of 4.2 seconds leaves about 10 seconds of the 15 second target (SC7) for the date and quantity. The scanner is accepted for the pilot, but it is slower and less reliable than on the synthetic frames in good light. The page should suggest manual entry after 10 seconds, because no code in this test was read later. This change and a new test of the unread products are part of task #5 in Week 5.
 
@@ -614,7 +618,7 @@ The expected value is (optimistic + 4 × most likely + pessimistic) / 6. The six
 
 - Repository: <https://github.com/aiabagdat/expiry-date-tracking>
 - Task board: <https://github.com/users/aiabagdat/projects/2>
-- Submission version: commit df70468
+- Submission version: commit 101bd6c
 - Instructions to run the application, tests and proof of concept: README.md
 - Key prompts: docs/ai-log.md
 
