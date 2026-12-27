@@ -1,6 +1,6 @@
 # Expiry Date Tracking System for Grocery Stores
 
-Graduation project by Aisulu Azimkhan.
+Course project by Aisulu Azimkhan.
 
 ## Overview
 

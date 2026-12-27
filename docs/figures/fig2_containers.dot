@@ -1,8 +1,8 @@
-digraph{graph[fontname="Liberation Sans",fontsize=13,nodesep=0.45,ranksep=0.6,labelloc=t];node[fontname="Liberation Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#eef3fb",color="#3b5b8c",margin="0.18,0.12"];edge[fontname="Liberation Sans",fontsize=10.5,color="#444444"];rankdir=TB;
+digraph{graph[fontname="Liberation Serif",fontsize=13,nodesep=0.45,ranksep=0.6,labelloc=t];node[fontname="Liberation Serif",fontsize=12,shape=box,style="rounded,filled",fillcolor="#eef3fb",color="#3b5b8c",margin="0.18,0.12"];edge[fontname="Liberation Serif",fontsize=10.5,color="#444444"];rankdir=TB;
 user[label="Seller or owner",shape=ellipse,style=filled,fillcolor="#fdf3dc",color="#a07a1f"];
 subgraph cluster_p{label="Phone browser";labeljust=l;style=rounded;color="#999999";
 page[label="Web pages\n[HTML, Bootstrap]"];scan[label="Barcode scanner\n[JavaScript, @zxing/library]"];}
-subgraph cluster_h{label="Hosting";labeljust=l;style=rounded;color="#999999";
+subgraph cluster_h{label="Hosting";labeljust=r;style=rounded;color="#999999";
 app[label="Web application\n[Python, Django]\nLogin, rules, pages",fillcolor="#cfe0f7"];job[label="Morning job (planned)\n[scheduled Django command]",style="rounded,filled,dashed"];db[label="Database\n[PostgreSQL]",shape=cylinder,style=filled];bk[label="Daily backup (planned)",style="rounded,filled,dashed"];}
 tg[label="Telegram Bot API\n[external]",fillcolor="#eeeeee",color="#777777"];
 user->page;page->scan[label="camera frames",dir=both];page->app[label="HTTPS, session cookie"];app->db[label="SQL"];job->db[label="SQL"];db->bk;job->tg[label="HTTPS, bot token"];}

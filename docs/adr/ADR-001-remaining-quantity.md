@@ -21,11 +21,11 @@ The risk flag compares the quantity left in a batch with expected sales. UMAG re
 
 Option C. The quantity starts as the quantity received and changes only when a seller confirms a count or records an outcome. The rule compares this quantity with expected sales from the day of the count to the expiry date.
 
-Subtracting expected sales every day would not add information. The same expected sales would be removed from both sides of the comparison, and the flag would stay the same.
+Daily subtraction of expected sales would not add information, because the same amount would be removed from both sides of the comparison and the flag would not change.
 
 ## Consequences
 
 - Staff time is spent only on batches that need attention.
 - A flag can change only after a new count, a new batch or new sales data.
-- If two batches of a product were counted on different days, the older count is not reduced. The rule then warns too often rather than too rarely. False warnings are measured in the pilot (R-05).
-- The rule is a function without a database (`risk/rules.py`), so all cases of the decision table are tested directly.
+- If two batches of a product were counted on different days, the older count is not reduced. The rule then produces too many warnings rather than too few. False warnings are measured in the pilot (R-05).
+- The rule is implemented as a function without database access, so all cases of the decision table are tested directly.

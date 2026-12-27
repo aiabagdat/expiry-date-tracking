@@ -80,7 +80,7 @@
 15. **Sale on the last day and storage periods**
     Prompts: "да мы продаем товар в последний день срока. а вообще это нормально в казахстане?" (yes, we sell on the last day; is this allowed in Kazakhstan?); "поищи вообще сколько дней можно хранить эти товары по отдельности и напиши реальные данные" (find how many days each of these products can be stored and use real data).
     Purpose: check the law and find storage periods with sources.
-    Affected parts: BR-01, BR-02, Table 1 and Section 9.
+    Affected parts: BR-01, BR-02, the table of warning periods and Section 9.
 
 16. **Available time**
     Prompt: "да я могу уделить максимально время. я хочу сделать сильный проект" (yes, I can give as much time as possible; I want to make a strong project).
@@ -105,6 +105,11 @@
     Prompt: I sent my count of expired products for the dairy shelf and the ready food.
     Purpose: record the first weekly baseline audit. I did the count. Claude calculated the share and wrote the text.
     Affected parts: Section 6.
+
+21. **Academic style**
+    Prompt: "файл должен выглядеть максимально академическим. без лишних знаков и без лишних не нужных слов" (the file must look as academic as possible, without extra signs and unnecessary words).
+    Purpose: edit the language and format of the whole report. I also sent one of my earlier reports as a sample of the layout. Claude rewrote the text, numbered all sections and tables, removed repeated passages after I asked for a shorter report, and checked that the figures did not change.
+    Affected parts: all sections of the report and the three decision records.
 
 ## Verification of Assignment 1
 
