@@ -34,12 +34,14 @@ let current = null;
 function showReport() {
   const correct = rows.filter((row) => row.result === "correct");
   const times = correct.map((row) => row.seconds).sort((a, b) => a - b);
-  const middle = times.length ? times[Math.floor(times.length / 2)].toFixed(1) : "-";
+  const half = times.length / 2;
+  const middle = times.length
+    ? ((times[Math.ceil(half) - 1] + times[Math.floor(half)]) / 2).toFixed(1) : "-";
   byId("report").value = [
     navigator.userAgent,
     `scans ${rows.length}, correct ${correct.length}, ` +
       `wrong ${rows.filter((row) => row.result === "wrong").length}, ` +
-      `not read ${rows.filter((row) => row.result === "not read").length}, median ${middle} s`,
+      `not read ${rows.filter((row) => row.result === "not read").length}, median of correct ${middle} s`,
     ...rows.map((row, i) => `${i + 1}; ${row.code}; ${row.seconds.toFixed(1)} s; ${row.result}`),
   ].join("\n");
 }

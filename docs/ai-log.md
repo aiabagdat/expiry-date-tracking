@@ -91,6 +91,11 @@
     Purpose: test barcode scanning and build the first workflow. No separate prompt was given. Claude wrote the code and tests and ran the measurements as part of prompt 13.
     Affected parts: folders `accounts`, `batches`, `catalogue`, `config`, `risk`, `tests`, `e2e`, `scripts` and `poc`, and Sections 7, 8, 10 and 11.
 
+18. **Phone test**
+    Prompt: I sent the results of 21 scans that I made on my iPhone with the test page.
+    Purpose: add the real measurement to the report.
+    Affected parts: Section 10, risk R-03, ADR-002 and the Week 5 plan. I did the scans and the comparison with the packages. Claude calculated the medians and wrote the text.
+
 ## Verification of Assignment 1
 
 All facts about the stores come from me and my parents. I opened and checked every reference. I read and edited all AI-assisted text and can explain every part of it.

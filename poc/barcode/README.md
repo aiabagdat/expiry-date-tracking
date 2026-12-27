@@ -9,6 +9,7 @@ The question, criterion and method are in [PROTOCOL.md](PROTOCOL.md). The decisi
 | `results/round1_*` | First measurement, one attempt per frame |
 | `results/dev_*` | Improved scanner on the codes of round 1, used for development |
 | `results/round2_*` | Final measurement on 20 new codes |
+| `results/phone_iphone_*` | Test with real products on an iPhone |
 
 ## Repeat the measurement
 

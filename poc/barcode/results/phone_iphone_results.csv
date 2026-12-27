@@ -1,0 +1,22 @@
+scan,prefix,seconds,result
+1,487,8.0,correct
+2,487,5.1,correct
+3,,15.0,not read
+4,,15.0,not read
+5,487,5.6,correct
+6,487,4.0,correct
+7,487,4.1,correct
+8,487,4.1,correct
+9,487,1.9,correct
+10,487,4.3,correct
+11,460,2.9,correct
+12,481,1.3,correct
+13,487,10.0,correct
+14,487,7.0,correct
+15,487,2.8,correct
+16,978,3.7,correct
+17,,15.1,not read
+18,487,9.2,correct
+19,487,2.7,correct
+20,487,6.6,correct
+21,460,8.2,correct
