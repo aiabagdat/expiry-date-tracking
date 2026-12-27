@@ -1,0 +1,12 @@
+{
+  "name": "barcode-poc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "bench": "node run.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

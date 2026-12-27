@@ -1,0 +1,27 @@
+{% load static %}<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Сроки годности{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'batches/vendor/bootstrap.min.css' %}">
+</head>
+<body class="bg-body-tertiary">
+{% if user.is_authenticated %}
+<nav class="navbar bg-white border-bottom">
+  <div class="container-sm gap-2">
+    <a class="navbar-brand" href="{% url 'daily_list' %}">Сроки годности</a>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+      <button class="btn btn-sm btn-outline-secondary">Выйти</button>
+    </form>
+  </div>
+</nav>
+{% endif %}
+<main class="container-sm py-3" style="max-width: 640px">
+  {% for message in messages %}
+  <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %}" role="status">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends "batches/base.html" %}
+{% load static %}
+{% block title %}Приёмка{% endblock %}
+{% block content %}
+<h1 class="h3">Приёмка: {{ store.name }}</h1>
+{% for error in form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+{% for error in form.product.errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+
+<button class="btn btn-primary btn-lg w-100 mb-2" id="scan" type="button">Сканировать штрихкод</button>
+<video class="w-100 rounded mb-2" id="camera" playsinline muted hidden></video>
+<label class="form-label" for="search">Или введите штрихкод или название</label>
+<input class="form-control" id="search" type="search" autocomplete="off">
+<div class="list-group my-2" id="results"></div>
+<p class="text-danger" id="problem" role="alert"></p>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.product }}
+  <p class="h5" id="selected">{{ selected.name|default:"Товар не выбран" }}</p>
+  <div class="mb-3">
+    <label class="form-label" for="id_expiry_date">Годен до</label>
+    {{ form.expiry_date }}
+    {% for error in form.expiry_date.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="id_quantity">Количество</label>
+    {{ form.quantity }}
+    {% for error in form.quantity.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}
+  </div>
+  <button class="btn btn-success btn-lg w-100">Сохранить</button>
+</form>
+<script src="{% static 'batches/vendor/zxing-library.min.js' %}"></script>
+<script src="{% static 'batches/scanner.js' %}"></script>
+<script src="{% static 'batches/batch_new.js' %}" data-search-url="{% url 'product_search' %}"></script>
+{% endblock %}

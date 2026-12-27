@@ -6,3 +6,10 @@ db.sqlite3
 data/raw/
 *.xlsx
 *.xls
+node_modules/
+poc/barcode/frames/
+staticfiles/
+.coverage
+.pytest_cache/
+backups/
+e2e/tmp/
