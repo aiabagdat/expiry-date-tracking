@@ -10,18 +10,18 @@ BASELINE, CRITICAL, OTHER = "#5a9a68", "#c0533f", "#6f8fbf"
 START = date(2026, 12, 21)
 # Name, first week, last week (0 is Week 3), colour.
 TASKS = [
-    ("Baseline: weekly audit, returns (#16, #17)", 0, 3, BASELINE),
-    ("Requirements and risks (#26, #3)", 0, 0, OTHER),
-    ("Design and ADRs (#18, #19)", 1, 1, OTHER),
-    ("Scanner proof of concept (#27)", 1, 1, OTHER),
-    ("Login, registration, daily list (#9, #5, #6)", 1, 2, CRITICAL),
-    ("Product import, perishables (#4, #20)", 2, 2, CRITICAL),
-    ("Sales, exchange list, Telegram (#12, #7, #13)", 3, 3, OTHER),
-    ("Deployment, backup, training (#22, #28, #23)", 3, 3, CRITICAL),
-    ("Tests (#10)", 2, 5, OTHER),
-    ("Owner report, performance (#8, #15)", 4, 4, OTHER),
-    ("Pilot and comparison (#11, #24)", 4, 7, CRITICAL),
-    ("Final package (#25)", 6, 7, OTHER),
+    ("Baseline: weekly audit, returns (items 16, 17)", 0, 3, BASELINE),
+    ("Requirements and risks (items 26, 3)", 0, 0, OTHER),
+    ("Design and ADRs (items 18, 19)", 1, 1, OTHER),
+    ("Scanner proof of concept (item 27)", 1, 1, OTHER),
+    ("Login, registration, daily list (items 9, 5, 6)", 1, 2, CRITICAL),
+    ("Product import, perishables (items 4, 20)", 2, 2, CRITICAL),
+    ("Sales, exchange list, Telegram (items 12, 7, 13)", 3, 3, OTHER),
+    ("Deployment, backup, training (items 22, 28, 23)", 3, 3, CRITICAL),
+    ("Tests (item 10)", 2, 5, OTHER),
+    ("Owner report, performance (items 8, 15)", 4, 4, OTHER),
+    ("Pilot and comparison (items 11, 24)", 4, 7, CRITICAL),
+    ("Final package (item 25)", 6, 7, OTHER),
 ]
 HOURS = [12, 31, 29, 34, 14, 4]
 

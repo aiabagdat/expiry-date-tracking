@@ -1,6 +1,6 @@
 # ADR-002: Barcode scanning in the browser
 
-**Status:** accepted for the pilot, tested on an iPhone, test on Android open
+**Status:** accepted for the pilot, tested on an iPhone, test on Android pending
 
 **Requirements:** FR-05, NFR-02, NFR-04
 
@@ -21,18 +21,18 @@ Sellers register batches with their own phones. The scanner must work on Android
 
 ## Decision
 
-Option C, with four safeguards that follow from the measurements in `poc/barcode`.
+Option C, with four safeguards derived from the measurements.
 
-1. A frame that is not read is tried again as a half-size and as a sharpened copy.
-2. A code must be read in two frames.
-3. A code is used only if it exists in the product catalogue, and the seller sees the product name before saving. If several products share the code, the seller chooses one from a list.
+1. An unread frame is processed again as a half-size copy and as a sharpened copy.
+2. A code is accepted only after it is read in two frames.
+3. A code is used only if it exists in the product catalogue, and the seller sees the product name before saving. If several products share the code, the seller selects one from a list.
 4. The seller can always type the barcode or search by name.
 
 ## Consequences
 
 - The proof of concept showed that two equal readings do not exclude a wrong code. Safeguard 3 is therefore required.
-- Strong blur together with low light is not solved. The seller uses safeguard 4 in this case.
-- Decoding one unread frame takes longer than with option B. On an iPhone 18 of 20 real products were read, no code was wrong, and the median time of the correct scans was 4.2 s. Two products were not read in 15 seconds, so safeguard 4 is needed in daily work.
-- Option B was not tested on a phone. If the scanner stays too slow after the corrections of Week 5, option B can replace the decoder, because only the function `readBarcode` depends on the library.
-- In the store all salads share one barcode, and all ready lunches share one. A barcode therefore does not identify a product, and the catalogue is unique by barcode and name together.
-- The library runs in the browser, and no camera picture is sent to the server.
+- Codes with strong blur in low light are not read reliably. Safeguard 4 applies in this case.
+- Decoding one unread frame takes longer than with option B. On an iPhone 18 of 20 real products were read, no code was wrong, and the median time of the correct scans was 4.2 seconds. Two products were not read in 15 seconds, so safeguard 4 is required in daily use.
+- Option B was not tested on a phone. If the scanner remains too slow after the corrections of Week 5, option B can replace the decoder, because only one function depends on the library.
+- In the store all salads share one barcode, and all ready lunches share one. A barcode alone therefore does not identify a product, and the catalogue is unique by the combination of barcode and name.
+- The library runs in the browser, and no camera image is sent to the server.
