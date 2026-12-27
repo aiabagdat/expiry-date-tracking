@@ -65,6 +65,32 @@
     Purpose: add a short project charter to the report and plan the tasks with hours.
     Affected parts: the Project charter part of Section 6 and issues #1 to #25. I reviewed the draft, asked for concrete tasks and removed agreeing the sources before the deadline.
 
-## Verification
+# Assignment 2
+
+13. **Starting Assignment 2**
+    Prompts: "теперь помоги мне сделать этот ассаймент шаг за шагом" (now help me do this assignment step by step); "давай сегодня полностью сделаем этот ассаймент" (let's do this whole assignment today).
+    Purpose: plan and draft the whole assignment.
+    Affected parts: all sections of the report. The text, tables, estimates and risk values were drafted by Claude.
+
+14. **Correcting Assignment 1**
+    Prompt: "на втором ассике думаю мы можем исправить неправильные места первого ассаймента и продолжить с правильными" (in the second assignment we can correct the wrong places of the first one and continue with the correct ones).
+    Purpose: find weak points of the first report and correct them.
+    Affected parts: Section 1.
+
+15. **Sale on the last day and storage periods**
+    Prompts: "да мы продаем товар в последний день срока. а вообще это нормально в казахстане?" (yes, we sell on the last day; is this allowed in Kazakhstan?); "поищи вообще сколько дней можно хранить эти товары по отдельности и напиши реальные данные" (find how many days each of these products can be stored and use real data).
+    Purpose: check the law and find storage periods with sources.
+    Affected parts: BR-01, BR-02, Table 1 and Section 9.
+
+16. **Available time**
+    Prompt: "да я могу уделить максимально время. я хочу сделать сильный проект" (yes, I can give as much time as possible; I want to make a strong project).
+    Purpose: confirm about 30 hours a week until 17 January.
+    Affected parts: Section 12.
+
+17. **Proof of concept and first version of the application**
+    Purpose: test barcode scanning and build the first workflow. No separate prompt was given. Claude wrote the code and tests and ran the measurements as part of prompt 13.
+    Affected parts: folders `accounts`, `batches`, `catalogue`, `config`, `risk`, `tests`, `e2e`, `scripts` and `poc`, and Sections 7, 8, 10 and 11.
+
+## Verification of Assignment 1
 
 All facts about the stores come from me and my parents. I opened and checked every reference. I read and edited all AI-assisted text and can explain every part of it.
